@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE='snisindy-form-v2';
+const CACHE='snisindy-form-v4-1-inline';
 
 const FILES=[
   './',
@@ -11,48 +11,27 @@ const FILES=[
 ];
 
 self.addEventListener('install',e=>{
-
   e.waitUntil(
-
     caches.open(CACHE)
-
       .then(c=>c.addAll(FILES))
-
       .then(()=>self.skipWaiting())
-
   );
-
 });
 
 self.addEventListener('activate',e=>{
-
   e.waitUntil(
-
     caches.keys()
-
       .then(keys=>Promise.all(
-
-        keys
-
-          .filter(k=>
-            k.startsWith('snisindy-form-')&&
-            k!==CACHE
-          )
-
-          .map(k=>caches.delete(k))
-
+        keys.filter(k=>
+          k.startsWith('snisindy-form-')&&k!==CACHE
+        ).map(k=>caches.delete(k))
       ))
-
       .then(()=>self.clients.claim())
-
   );
-
 });
 
 self.addEventListener('fetch',e=>{
-
   const r=e.request;
-
   const u=new URL(r.url);
 
   if(
@@ -67,37 +46,31 @@ self.addEventListener('fetch',e=>{
 
     e.respondWith(
 
-      fetch(r)
+      fetch(r).then(async response=>{
 
-        .then(async res=>{
+        if(response.ok&&!u.search){
 
-          if(res.ok&&!u.search){
+          const cache=await caches.open(CACHE);
 
-            const c=await caches.open(CACHE);
+          await cache.put(
+            new URL(
+              './index.html',
+              self.registration.scope
+            ).href,
+            response.clone()
+          );
+        }
 
-            await c.put(
+        return response;
 
-              new URL(
-                './index.html',
-                self.registration.scope
-              ).href,
+      }).catch(()=>caches.match(
 
-              res.clone()
+        new URL(
+          './index.html',
+          self.registration.scope
+        ).href
 
-            );
-          }
-
-          return res;
-        })
-
-        .catch(()=>caches.match(
-
-          new URL(
-            './index.html',
-            self.registration.scope
-          ).href
-
-        ))
+      ))
 
     );
 
@@ -106,22 +79,13 @@ self.addEventListener('fetch',e=>{
 
   if(
     FILES.some(f=>
-
-      new URL(
-        f,
-        self.registration.scope
-      ).href===u.href
-
+      new URL(f,self.registration.scope).href===u.href
     )
   ){
 
     e.respondWith(
-
       caches.match(r)
-
-        .then(x=>x||fetch(r))
-
+        .then(cached=>cached||fetch(r))
     );
   }
-
 });
