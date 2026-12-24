@@ -3,24 +3,28 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff0f5">
 
-<title>Snisindy Form — แจกฟอร์มข้อความและสร้างซิมโบลฟรี</title>
+<title>Snisindy Form — สร้างฟอร์มข้อความและซิมโบลฟรี</title>
 
-<meta name="description" content="สร้างฟอร์มข้อความน่ารัก จัดข้อความสมมาตร ตกแต่งซิมโบลภาษาไทยและอังกฤษ คัดลอกฟรี พร้อมฟอร์มร้านค้าและตัวแทนจาก Snisindy Form">
+<meta name="description" content="แจกฟอร์มข้อความน่ารัก ฟอร์มร้านค้า ฟอร์มตัวแทน ฟอร์มขายแอปพรีเมียม พร้อมเครื่องมือตกแต่งซิมโบลฟรี">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#fff0f4">
+
+<link rel="canonical" href="https://simbol-form.vercel.app/">
+
+<meta property="og:title" content="Snisindy Form">
+<meta property="og:description" content="พื้นที่เล็ก ๆ สำหรับข้อความสวย ๆ">
+<meta property="og:url" content="https://simbol-form.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://s.imgz.io/2026/12/23/411FF5D4-78EF-4C62-9ACF-F3EEEC71E961979fe05dd673b29e.gif">
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Snisindy Form — สร้างฟอร์มข้อความฟรี">
-<meta property="og:description" content="คลังฟอร์มข้อความและเครื่องมือตกแต่งซิมโบลสำหรับทุกคน">
-<meta property="og:image" content="https://s.imgz.io/2026/12/23/411FF5D4-78EF-4C62-9ACF-F3EEEC71E961979fe05dd673b29e.gif">
-
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,49 +33,62 @@
 <style>
 
 :root{
-  --ink:#503c48;
-  --muted:#876f7d;
-  --pink:#ad4f76;
+  --pink:#c46f95;
+  --dark:#523945;
+  --muted:#927987;
   --line:#f0dce5;
-  --paper:#ffffff;
-  --soft:#fff1f6;
-  --bg:url('https://s.imgz.io/2026/12/24/IMG_8683dae01ccafe2a6c7d.jpeg');
-  color-scheme:light;
+  --soft:#fff0f6;
+  --paper:#fffdfd;
+  --background:url('https://s.imgz.io/2026/12/24/IMG_8683dae01ccafe2a6c7d.jpeg');
 }
 
-*{
-  box-sizing:border-box;
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  -webkit-tap-highlight-color:transparent;
 }
 
 body{
   margin:0;
-  background:#fff8fa;
-  color:var(--ink);
-  font:15px/1.65 'Noto Sans Thai',system-ui,sans-serif;
+  min-height:100vh;
+  color:var(--dark);
+  background:#fff8fb;
+  font:14px/1.75 'Noto Sans Thai',sans-serif;
 }
 
 body::before{
   content:'';
   position:fixed;
   inset:0;
+  z-index:-2;
   background:
-    linear-gradient(#fff8facf,#fff8faf5),
-    var(--bg) center/cover;
-  z-index:-1;
+    linear-gradient(#fff8fbe8,#fff8fbf5),
+    var(--background) center/cover;
 }
 
-button,input,textarea,select{
+button,input,select,textarea{
   font:inherit;
   color:inherit;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:white;
-  padding:9px 13px;
 }
 
 button{
+  border:1px solid var(--line);
+  background:white;
+  padding:10px 15px;
+  border-radius:13px;
   cursor:pointer;
+  font-weight:500;
   touch-action:manipulation;
+  transition:transform .18s,background .18s,box-shadow .18s;
+}
+
+button:hover{
+  background:var(--soft);
+}
+
+button:active{
+  transform:scale(.96);
 }
 
 button:disabled{
@@ -79,68 +96,90 @@ button:disabled{
   cursor:not-allowed;
 }
 
+button.primary{
+  color:white;
+  background:linear-gradient(125deg,#b85f88,#d387a6);
+  border-color:transparent;
+  box-shadow:0 5px 18px #c46f9525;
+}
+
+button.active{
+  background:#f9e0ec;
+  border-color:#e8b7ce;
+  color:#a14c74;
+}
+
+button.danger{
+  color:#b44062;
+}
+
+button.small{
+  padding:6px 10px;
+  font-size:12px;
+}
+
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible,
-select:focus-visible{
+select:focus-visible,
+textarea:focus-visible{
   outline:2px solid var(--pink);
   outline-offset:2px;
 }
 
-button:hover{
-  background:var(--soft);
+input[type=text],
+input[type=search],
+input[type=number],
+select,
+textarea{
+  width:100%;
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:white;
+  padding:11px 13px;
 }
 
-button.primary{
-  background:#ac5278;
-  color:white;
-  border-color:#ac5278;
+textarea{
+  min-height:100px;
+  line-height:1.8;
+  resize:vertical;
 }
 
-button.primary:hover{
-  background:#8e3e60;
+input[type=range]{
+  width:100%;
+  accent-color:var(--pink);
 }
 
-.danger{
-  color:#a32848;
+input[type=checkbox]{
+  accent-color:var(--pink);
 }
 
-.subtle{
-  background:transparent;
-}
-
-.icon{
+svg.icon{
   width:18px;
   height:18px;
-  vertical-align:-4px;
-  flex:none;
   stroke:currentColor;
   fill:none;
   stroke-width:1.7;
   stroke-linecap:round;
   stroke-linejoin:round;
+  vertical-align:-4px;
+  flex-shrink:0;
 }
 
-.shell{
-  max-width:1180px;
-  margin:auto;
-  padding:24px 24px 110px;
-}
-
-.top{
+.header{
   position:sticky;
   top:0;
-  z-index:10;
-  background:#fffafdee;
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);
-  padding:
-    calc(12px + env(safe-area-inset-top))
-    max(18px,calc((100vw - 1130px)/2))
-    12px;
+  z-index:20;
   display:flex;
   align-items:center;
-  gap:14px;
+  gap:12px;
+  padding:
+    calc(12px + env(safe-area-inset-top))
+    max(18px,calc((100vw - 1140px)/2))
+    12px;
+  border-bottom:1px solid #f0dce5;
+  background:#fffafbed;
+  backdrop-filter:blur(20px);
 }
 
 .brand{
@@ -151,10 +190,10 @@ button.primary:hover{
 }
 
 .brand img{
-  width:45px;
-  height:45px;
-  object-fit:cover;
+  width:44px;
+  height:44px;
   border-radius:15px;
+  object-fit:cover;
   border:1px solid var(--line);
 }
 
@@ -166,136 +205,103 @@ button.primary:hover{
 
 .brand small{
   color:var(--muted);
-  font-size:11px;
-  letter-spacing:.1em;
+  font-size:10px;
+  letter-spacing:2px;
 }
 
 .nav{
   display:flex;
   gap:5px;
   margin-left:auto;
-  align-items:center;
 }
 
 .nav button{
   border:0;
   background:transparent;
-  white-space:nowrap;
   padding:10px;
+  white-space:nowrap;
 }
 
 .nav button.active{
-  background:#f9e5ee;
-  color:var(--pink);
-  font-weight:600;
+  background:#f9e4ee;
 }
 
 .account{
+  max-width:140px;
   white-space:nowrap;
-  max-width:150px;
   overflow:hidden;
   text-overflow:ellipsis;
 }
 
+.container{
+  max-width:1180px;
+  margin:auto;
+  padding:22px 20px 110px;
+}
+
 .hero{
   position:relative;
+  isolation:isolate;
   overflow:hidden;
-  min-height:250px;
-  border:1px solid #f0d4e1;
-  background:
-    linear-gradient(95deg,#fff6f9 12%,#fff6f9db 57%,#f9e0ea44),
-    var(--bg) center/cover;
-  border-radius:28px;
-  padding:35px;
+  min-height:300px;
   display:flex;
   align-items:center;
-  margin-bottom:30px;
+  padding:38px;
+  border-radius:28px;
+  border:1px solid #edd0e0;
+  background:
+    linear-gradient(90deg,#fff6fafc,#fff5fad9,#fbe0ed55),
+    var(--background) center/cover;
+}
+
+.hero::before,
+.hero::after{
+  content:'';
+  position:absolute;
+  z-index:-1;
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  filter:blur(35px);
+  pointer-events:none;
+  background:#fac4de90;
+  animation:floatGlow 8s ease-in-out infinite alternate;
+}
+
+.hero::before{
+  right:-30px;
+  top:-100px;
+}
+
+.hero::after{
+  right:80px;
+  bottom:-200px;
+  animation-delay:-4s;
+}
+
+@keyframes floatGlow{
+  to{transform:translate(-45px,60px) scale(1.18)}
 }
 
 .hero h1{
-  font-size:clamp(30px,5vw,53px);
-  line-height:1.16;
-  margin:8px 0 12px;
-  font-weight:700;
-  letter-spacing:-.04em;
+  margin:10px 0 13px;
+  font-size:clamp(32px,5vw,53px);
+  line-height:1.25;
+  letter-spacing:-1px;
 }
 
 .hero p{
-  max-width:520px;
   color:var(--muted);
-  margin:0 0 18px;
+  max-width:470px;
+  margin:0 0 20px;
 }
 
 .eyebrow{
   font-size:11px;
-  letter-spacing:.18em;
   font-weight:700;
-  color:var(--pink);
+  letter-spacing:2px;
+  color:#b66b90;
   text-transform:uppercase;
-}
-
-.hero .actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.section-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin:28px 0 12px;
-}
-
-.section-head h2,h2,h3{
-  margin:0;
-  line-height:1.35;
-}
-
-h2{font-size:22px}
-h3{font-size:16px}
-
-.muted{
-  color:var(--muted);
-  font-size:13px;
-}
-
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
-  gap:14px;
-}
-
-.card,.panel{
-  background:#fffdfef5;
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:18px;
-  box-shadow:0 5px 20px #af648008;
-  min-width:0;
-}
-
-.card .snippet{
-  background:#fff6fa;
-  border-radius:13px;
-  padding:15px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  min-height:116px;
-  max-height:180px;
-  overflow:hidden;
-  margin:12px 0;
-  font-size:14px;
-}
-
-.tag{
-  display:inline-block;
-  background:#fbe8f1;
-  color:#945472;
-  border-radius:20px;
-  padding:3px 10px;
-  font-size:12px;
 }
 
 .row{
@@ -310,268 +316,321 @@ h3{font-size:16px}
 
 .stack{
   display:grid;
+  gap:14px;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
+}
+
+.heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:25px 0 13px;
+}
+
+h2,h3,p{overflow-wrap:anywhere}
+
+h2,h3{
+  margin:0;
+  line-height:1.5;
+}
+
+h2{font-size:22px}
+h3{font-size:16px}
+
+.muted{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.panel,.card{
+  min-width:0;
+  background:#fffdfdf5;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 7px 24px #bb749009;
+}
+
+.card{
+  transition:transform .22s,box-shadow .22s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px #bf78951c;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+  gap:14px;
+}
+
+.snippet{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#fff5f9;
+  border:1px solid #f6e6ee;
+  border-radius:13px;
+  padding:15px;
+  min-height:130px;
+  max-height:190px;
+  overflow:auto;
+  margin:12px 0;
+  font-size:14px;
+}
+
+.tag{
+  display:inline-block;
+  border-radius:20px;
+  padding:3px 10px;
+  background:#fbe5ef;
+  color:#9c5377;
+  font-size:11px;
+}
+
+.notice{
+  background:#fff3f8;
+  border:1px solid #efd4e2;
+  color:#9a5a78;
+  border-radius:13px;
+  padding:12px 15px;
+  margin:12px 0;
+}
+
+.empty{
+  border:1px dashed var(--line);
+  border-radius:15px;
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.filters{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:12px 0;
+  scrollbar-width:thin;
+}
+
+.filters button{
+  flex:none;
+}
+
+.editor{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+}
+
+.step{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:12px;
+}
+
+.step-number{
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  color:#a85b80;
+  background:#fae1ed;
+  border-radius:50%;
+  font-weight:700;
+  font-size:12px;
+}
+
+label{
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  margin:10px 0 5px;
+}
+
+.styles{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+
+.styles button{
+  padding:13px 7px;
+  min-height:75px;
+  display:grid;
+  place-items:center;
+  gap:3px;
+}
+
+.styles strong{
+  font-size:17px;
+}
+
+.styles small{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.preview-box{
+  background:white;
+  border:1px dashed #e3b7cc;
+  border-radius:16px;
+  padding:18px;
+  min-height:230px;
+  overflow:auto;
+}
+
+#output{
+  white-space:pre;
+  font:16px/1.9 'Noto Sans Thai',sans-serif;
+  margin:0;
+  min-width:max-content;
+}
+
+#previewImage{
+  display:block;
+  max-width:100%;
+  max-height:250px;
+  margin:0 auto 15px;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+.sticky{
+  position:sticky;
+  top:95px;
+}
+
+details{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px;
+  background:#fffdfd;
+}
+
+summary{
+  cursor:pointer;
+  font-weight:600;
+}
+
+.symbols{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.symbols button{
+  padding:5px 10px;
+  min-width:36px;
+  font-size:18px;
+}
+
+.block{
+  border-radius:14px;
+  border:1px solid var(--line);
+  padding:10px;
+  background:#fff8fb;
+}
+
+.block textarea{
+  margin-top:7px;
 }
 
 .toolbar{
   display:flex;
   flex-wrap:wrap;
-  gap:8px;
-  margin:14px 0;
+  gap:7px;
+  margin-top:12px;
 }
 
-.toolbar button{
-  font-size:13px;
-  padding:8px 10px;
-}
-
-.editor{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:16px;
-  align-items:start;
-}
-
-.panel label{
-  font-size:13px;
-  font-weight:600;
-  display:block;
-  margin:8px 0 5px;
-}
-
-input[type=text],
-input[type=search],
-input[type=number],
-textarea,select{
-  width:100%;
-  min-width:0;
-}
-
-textarea{
-  resize:vertical;
-  line-height:1.65;
-  min-height:82px;
-}
-
-input[type=range]{
-  width:100%;
-  accent-color:#b65d84;
-  padding:0;
-  border:0;
-}
-
-input[type=checkbox]{
-  accent-color:#b65d84;
-}
-
-.block{
-  border:1px solid var(--line);
-  background:#fff8fb;
-  padding:10px;
-  border-radius:14px;
-}
-
-.block textarea{
-  display:block;
-  margin-top:6px;
-}
-
-.block button{
-  padding:4px 8px;
-  font-size:12px;
-}
-
-.handle{
-  cursor:grab;
-  touch-action:none;
-}
-
-.preview{
-  background:white;
-  border:1px dashed #e4bfce;
-  border-radius:15px;
-  padding:20px;
-  min-height:230px;
-  overflow:auto;
-}
-
-.output{
-  margin:0;
-  white-space:pre;
-  overflow-wrap:normal;
-  display:inline-block;
-  min-width:100%;
-  font-family:'Noto Sans Thai',sans-serif;
-  font-size:16px;
-  line-height:1.8;
-  unicode-bidi:plaintext;
-  tab-size:4;
-}
-
-.preview-image{
-  display:block;
-  max-width:100%;
-  max-height:240px;
-  margin:0 auto 12px;
-  border-radius:12px;
-  object-fit:contain;
-}
-
-.sticky{
-  position:sticky;
-  top:92px;
-}
-
-.grid2{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.symbols{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-}
-
-.symbols button{
-  min-width:36px;
-  padding:5px 8px;
-  font-size:18px;
-}
-
-.filters{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:12px 0;
-}
-
-.filters button.active{
-  background:#f8dfeb;
-  border-color:#e9b9ce;
-  color:#8c3e62;
-}
-
-.empty{
-  padding:30px;
-  text-align:center;
-  color:var(--muted);
-  border:1px dashed var(--line);
-  border-radius:16px;
-}
-
-.status{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:8px;
-}
-
-.notice{
-  border:1px solid #eacbd8;
-  border-radius:12px;
-  background:#fff5f9;
-  padding:10px 13px;
-  margin-bottom:14px;
-  color:#8d4b68;
-}
-
-.toast{
-  position:fixed;
-  bottom:calc(24px + env(safe-area-inset-bottom));
-  left:50%;
-  transform:translateX(-50%);
-  background:#513b48;
-  color:white;
-  border-radius:15px;
-  padding:13px 20px;
-  z-index:100;
-  max-width:90vw;
-  text-align:center;
-  box-shadow:0 8px 30px #0002;
-}
-
-[hidden]{
-  display:none!important;
-}
-
-dialog{
-  border:1px solid var(--line);
-  border-radius:22px;
-  background:white;
-  color:var(--ink);
-  width:min(480px,calc(100% - 28px));
-  padding:24px;
-  box-shadow:0 20px 100px #5a324333;
-}
-
-dialog::backdrop{
-  background:#3f263866;
-  backdrop-filter:blur(4px);
-}
-
-dialog h2{
-  margin-bottom:12px;
-}
-
-.footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:44px;
-}
-
-.footer button{
-  border:0;
-  padding:5px;
-  background:none;
-  color:var(--pink);
-}
-
-.admin-line{
+.admin-item{
   border-bottom:1px solid var(--line);
   padding:12px 0;
   overflow-wrap:anywhere;
 }
 
-.admin-line:last-child{
-  border-bottom:0;
+.admin-item:last-child{
+  border:0;
 }
 
 .bottom{
   display:none;
 }
 
-.sr-only{
-  position:absolute;
-  clip:rect(0,0,0,0);
-  width:1px;
-  height:1px;
-  overflow:hidden;
+.toast{
+  position:fixed;
+  z-index:100;
+  bottom:calc(24px + env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  max-width:90vw;
+  border-radius:14px;
+  padding:12px 20px;
+  background:#563b49;
+  color:white;
+  text-align:center;
+  box-shadow:0 7px 24px #0002;
+  animation:toastIn .25s ease both;
 }
 
-/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@keyframes toastIn{
+  from{opacity:0;translate:0 10px}
+  to{opacity:1;translate:0 0}
+}
 
-.mt-3{margin-top:.75rem}
-.flex{display:flex}
-.w-full{width:100%}
-.items-center{align-items:center}
-.gap-2{gap:.5rem}
-.rounded-xl{border-radius:.75rem}
-.text-center{text-align:center}
-.text-sm{font-size:.875rem;line-height:1.25rem}
-.font-semibold{font-weight:600}
+dialog{
+  width:min(480px,calc(100% - 28px));
+  max-height:85vh;
+  overflow:auto;
+  padding:23px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:white;
+  color:var(--dark);
+}
+
+dialog::backdrop{
+  background:#54354666;
+  backdrop-filter:blur(5px);
+}
+
+footer{
+  text-align:center;
+  margin-top:35px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer button{
+  border:0;
+  background:transparent;
+  color:#a85c80;
+}
+
+[hidden]{display:none!important}
+
+.fade{
+  animation:fadeIn .35s ease both;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
 
 @media(max-width:780px){
 
-  .shell{
-    padding:15px 13px 110px;
-  }
-
-  .top{
-    padding:
-      calc(8px + env(safe-area-inset-top))
-      13px 8px;
+  .header{
+    padding:calc(8px + env(safe-area-inset-top)) 13px 8px;
   }
 
   .nav{
@@ -580,44 +639,45 @@ dialog h2{
 
   .account{
     margin-left:auto;
-    font-size:13px;
+    font-size:12px;
   }
 
-  .bottom{
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    z-index:20;
-    background:#fffdfdf5;
-    backdrop-filter:blur(14px);
-    border-top:1px solid var(--line);
-    display:flex;
-    justify-content:space-around;
-    padding:6px 4px
-      calc(7px + env(safe-area-inset-bottom));
-  }
-
-  .bottom button{
-    border:0;
-    background:none;
-    font-size:10px;
-    display:grid;
-    justify-items:center;
-    gap:3px;
-    padding:5px 6px;
-    min-width:48px;
-  }
-
-  .bottom button.active{
-    color:var(--pink);
-    background:#fbe9f1;
+  .container{
+    padding:14px 12px 115px;
   }
 
   .hero{
-    padding:24px 20px;
-    min-height:230px;
-    border-radius:22px;
+    min-height:265px;
+    padding:25px 20px;
+    border-radius:23px;
+  }
+
+  .cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .card{
+    padding:11px;
+    border-radius:15px;
+  }
+
+  .card h3{
+    font-size:14px;
+  }
+
+  .card .snippet{
+    padding:10px;
+    font-size:12px;
+  }
+
+  .card button{
+    font-size:11px;
+    padding:7px 9px;
+  }
+
+  .panel{
+    padding:14px;
   }
 
   .editor{
@@ -628,52 +688,51 @@ dialog h2{
     position:static;
   }
 
-  .cards{
-    grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
-    gap:10px;
+  .bottom{
+    position:fixed;
+    z-index:25;
+    bottom:0;
+    left:0;
+    right:0;
+    background:#fffafbf5;
+    backdrop-filter:blur(18px);
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-around;
+    gap:2px;
+    padding:6px 4px calc(8px + env(safe-area-inset-bottom));
   }
 
-  .card{
-    padding:12px;
-    border-radius:16px;
+  .bottom button{
+    border:0;
+    display:grid;
+    justify-items:center;
+    gap:3px;
+    padding:6px;
+    font-size:10px;
+    background:transparent;
   }
 
-  .card .snippet{
-    font-size:12px;
-    padding:10px;
-  }
-
-  .card button{
-    font-size:12px;
-    padding:7px 9px;
+  .bottom button.active{
+    background:#fae5ef;
+    color:#ab5c81;
   }
 
   .toast{
-    bottom:calc(83px + env(safe-area-inset-bottom));
+    bottom:calc(85px + env(safe-area-inset-bottom));
   }
 
-  input,textarea,select{
-    font-size:16px!important;
-  }
-
-  .panel{
-    padding:14px;
+  input,select,textarea{
+    font-size:16px;
   }
 }
 
-@media(prefers-reduced-motion:no-preference){
-
-  button,.card{
-    transition:
-      background .15s,
-      border-color .15s,
-      box-shadow .15s;
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
   }
-
-  .card:hover{
-    box-shadow:0 8px 24px #af648014;
-  }
-
 }
 
 </style>
@@ -683,9 +742,9 @@ dialog h2{
   "@context":"https://schema.org",
   "@type":"WebApplication",
   "name":"Snisindy Form",
+  "url":"https://simbol-form.vercel.app/",
   "applicationCategory":"UtilitiesApplication",
-  "operatingSystem":"Web, iOS, Android",
-  "description":"เครื่องมือสร้างฟอร์มข้อความและตกแต่งซิมโบลฟรี",
+  "operatingSystem":"Web, Android, iOS",
   "offers":{
     "@type":"Offer",
     "price":"0",
@@ -698,28 +757,20 @@ dialog h2{
 
 <body>
 
-<header class="top">
+<header class="header">
 
   <div class="brand">
-
-    <img
-      id="logo"
-      alt="Snisindy Form"
+    <img id="logo"
       src="https://s.imgz.io/2026/12/23/411FF5D4-78EF-4C62-9ACF-F3EEEC71E961979fe05dd673b29e.gif"
-    >
+      alt="Snisindy Form">
 
     <div>
       <strong id="brand">Snisindy Form</strong>
-      <small>TEXT STUDIO</small>
+      <small>LITTLE TEXT STUDIO</small>
     </div>
-
   </div>
 
-  <nav
-    class="nav"
-    id="nav"
-    aria-label="เมนูหลัก"
-  ></nav>
+  <nav class="nav" id="nav"></nav>
 
   <button class="account" id="account">
     เข้าสู่ระบบ
@@ -727,85 +778,36 @@ dialog h2{
 
 </header>
 
-<main class="shell">
+<main class="container">
 
   <div id="connection" class="notice" hidden></div>
 
   <div id="app">
 
     <section class="hero">
-
       <div>
-
-        <div class="eyebrow">
-          Your little text studio
-        </div>
-
-        <h1>
-          พื้นที่เล็ก ๆ<br>
-          สำหรับข้อความสวย ๆ
-        </h1>
-
+        <div class="eyebrow">Your little text studio</div>
+        <h1>พื้นที่เล็ก ๆ<br>สำหรับข้อความสวย ๆ</h1>
         <p>
-          แจกฟอร์มข้อความสำเร็จรูป
-          ตกแต่งซิมโบล จัดข้อความสมมาตร
-          และคัดลอกไปใช้งานได้ฟรี
+          แจกฟอร์มข้อความและเครื่องมือตกแต่งซิมโบลฟรี
+          สำหรับร้านค้า ตัวแทน และแอปพรีเมียม
         </p>
-
-        <button
-          class="primary"
-          data-action="nav"
-          data-id="edit"
-        >
-          เริ่มสร้างฟอร์ม
-        </button>
-
       </div>
-
-    </section>
-
-    <section>
-
-      <h2>ฟอร์มข้อความฟรี</h2>
-
-      <p>
-        ฟอร์มร้านค้า ฟอร์มตัวแทน และฟอร์มแนะนำตัว
-        พร้อมเครื่องมือตกแต่งตัวอักษรไทยและอังกฤษ
-      </p>
-
     </section>
 
   </div>
 
-  <footer class="footer">
-
-    Snisindy Form · สถิติรูปแบบรวมเพื่อพัฒนาเว็บ
-    (ปิดได้ในความเป็นส่วนตัว)
-
-    <button id="privacy">
-      ความเป็นส่วนตัว
-    </button>
-
-    <button id="install">
-      ติดตั้งแอป
-    </button>
-
+  <footer>
+    Snisindy Form · Free Text Studio
+    <button id="privacy">ความเป็นส่วนตัว</button>
+    <button id="install">ติดตั้งแอป</button>
   </footer>
 
 </main>
 
-<nav
-  class="bottom"
-  id="bottom"
-  aria-label="เมนูมือถือ"
-></nav>
+<nav id="bottom" class="bottom"></nav>
 
-<div
-  id="toast"
-  class="toast"
-  role="status"
-  hidden
-></div>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <dialog id="modal">
   <div id="modalBody"></div>
@@ -815,60 +817,61 @@ dialog h2{
 
 'use strict';
 
-// ==================================================
+// =====================================================
+// GAS URL
+// =====================================================
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbyL1SrUpHoLHTzgG6ayK9GNHdKqugN7ABvZEPwTHLV7XAAudhEYBwjcVd2j8rYlBh6Y/exec';
+
+// =====================================================
 // CONFIGURATION
-// ==================================================
+// =====================================================
 
-const API_URL='https://script.google.com/macros/s/AKfycbyL1SrUpHoLHTzgG6ayK9GNHdKqugN7ABvZEPwTHLV7XAAudhEYBwjcVd2j8rYlBh6Y/exec';
-
-const DEFAULT={
+const DEFAULT = {
   name:'Snisindy Form',
-  description:'พื้นที่สร้างฟอร์มข้อความน่ารักในแบบของคุณ',
+  description:'พื้นที่เล็ก ๆ สำหรับข้อความสวย ๆ',
   logo:'https://s.imgz.io/2026/12/23/411FF5D4-78EF-4C62-9ACF-F3EEEC71E961979fe05dd673b29e.gif',
   background:'https://s.imgz.io/2026/12/24/IMG_8683dae01ccafe2a6c7d.jpeg',
-  announcement:'สร้างข้อความสวย ๆ ได้ฟรี ไม่ต้องสมัครสมาชิก'
+  announcement:'สร้างและคัดลอกฟอร์มข้อความฟรี'
 };
 
-const SEED=[
-  [
-    'กฎกลุ่มตัวแทน',
-    'ตัวแทน',
-    '୨୧  กฎกลุ่มตัวแทน  ୨୧\n────────────\nชื่อร้าน :\nช่องทางติดต่อ :\nขอบคุณที่อ่านนะคะ'
-  ],
-  [
-    'ฟอร์มสั่งซื้อ',
-    'ร้านค้า',
-    '♡  ฟอร์มสั่งซื้อ  ♡\nสินค้า :\nจำนวน :\nยอดชำระ :\n────────────'
-  ],
-  [
-    'แนะนำตัว',
-    'โปรไฟล์',
-    '𓂃  about me  𓂃\nชื่อ :\nอายุ :\nสิ่งที่ชอบ :'
-  ]
+const CATS = [
+  'พรีเมียมแอป','ร้านค้า','ตัวแทน',
+  'ประกาศ','โปรไฟล์','ทั่วไป'
+];
+
+const SYMBOLS = {
+  'น่ารัก':'♡ ♥ ୨୧ ౨ৎ 𐙚 ꒰ ꒱ ᡣ𐭩',
+  'มินิมอล':'⊹ 𓂃 𓈒 𓏸 ･ ㆍ ⸝⸝',
+  'ดวงดาว':'☆ ★ ✧ ✦ ⋆ ˖ ⟡',
+  'เส้นคั่น':'─ ━ ┈ ┄ ═ ︱',
+  'ธรรมชาติ':'❀ ✿ ❁ 𓍯 𓆸',
+  'วงเล็บ':'「 」 『 』 〈 〉 ﹙ ﹚'
+};
+
+const OFFLINE = [
+  ['ฟอร์มสั่งซื้อ','ร้านค้า','♡ ฟอร์มสั่งซื้อ\n\n⠀สินค้า ┈\n⠀จำนวน ┈\n⠀ยอดชำระ ┈'],
+  ['กฎกลุ่มตัวแทน','ตัวแทน','୨୧ กฎกลุ่มตัวแทน\n\n⠀อ่านรายละเอียดก่อนสั่งซื้อ\n⠀ตรวจสอบข้อมูลก่อนชำระ'],
+  ['Premium App Store','พรีเมียมแอป','𐙚 Premium App Store\n\n⠀ชื่อแอป ┈\n⠀แพ็กเกจ ┈\n⠀ระยะเวลา ┈\n⠀ราคา ┈ … ฿'],
+  ['About Me','โปรไฟล์','♡ About Me\n\n⠀Name ┈\n⠀Favorite ┈\n⠀Hobby ┈'],
+  ['Daily Planner','ทั่วไป','✧ Daily Planner\n\n⠀Date ┈\n⠀To do ┈\n⠀Note ┈'],
+  ['แจ้งวันหยุด','ประกาศ','⊹ แจ้งวันหยุด\n\n⠀วันหยุด ┈\n⠀กลับมาเปิด ┈']
 ].map((x,i)=>({
-  id:'seed-'+i,
+  id:'offline-'+i,
   title:x[0],
   category:x[1],
   text:x[2],
+  author:'Snisindy',
   visibility:'template',
-  featured:true,
   copies:0,
-  author:'Snisindy'
+  featured:true
 }));
 
-const SYMBOLS={
-  'มินิมอล':'♡ ♥ ୨୧ ౨ৎ 𐙚 ⊹ ༘ 𓂃 𓈒',
-  'เส้นคั่น':'─ ━ ┄ ┈ ═ ･ ㆍ ⸝⸝',
-  'ดวงดาว':'☆ ★ ✦ ✧ ⋆ ˖ ⟡ ＊',
-  'วงเล็บ':'「 」 『 』 〈 〉 ﹙ ﹚',
-  'ธรรมชาติ':'❀ ✿ ❁ ୭ 𓍯 𓆸'
-};
+const $ = id => document.getElementById(id);
 
-const $=id=>document.getElementById(id);
-
-const esc=v=>String(v??'').replace(
+const esc = s => String(s ?? '').replace(
   /[&<>"']/g,
-  c=>({
+  c => ({
     '&':'&amp;',
     '<':'&lt;',
     '>':'&gt;',
@@ -877,11 +880,29 @@ const esc=v=>String(v??'').replace(
   }[c])
 );
 
-// ==================================================
-// SVG ICONS
-// ==================================================
+const read = (k,d) => {
+  try{
+    return JSON.parse(localStorage.getItem('sf:'+k)) ?? d;
+  }catch{
+    return d;
+  }
+};
 
-const paths={
+const write = (k,v) => {
+  try{
+    localStorage.setItem('sf:'+k,JSON.stringify(v));
+    return true;
+  }catch{
+    return false;
+  }
+};
+
+const clamp = (x,a,b) =>
+  Math.max(a,Math.min(b,Number(x)||0));
+
+const choose = a => a[Math.floor(Math.random()*a.length)];
+
+const iconPaths = {
   home:'<path d="m3 10 9-7 9 7v10H5V10"/><path d="M9 20v-7h6v7"/>',
   library:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h5"/>',
   edit:'<path d="m14 5 5 5M4 20l5-1L21 7l-5-5L4 14z"/>',
@@ -894,122 +915,71 @@ const paths={
   shuffle:'<path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c4 0 8-12 12-12h3m-4-4 4 4-4 4"/>',
   image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 5-5 4 4 4-6 5 6"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
-  grip:'<path d="M9 5h.1M15 5h.1M9 12h.1M15 12h.1M9 19h.1M15 19h.1"/>',
   undo:'<path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6"/>',
   redo:'<path d="m15 5 6 6-6 6m6-6H9a6 6 0 0 0-6 6"/>',
-  close:'<path d="m6 6 12 12M18 6 6 18"/>'
+  spark:'<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>'
 };
 
-const icon=n=>`
-  <svg
-    class="icon"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-  >
-    ${paths[n]||''}
-  </svg>
-`;
+const icon = n =>
+  `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${iconPaths[n]||''}</svg>`;
 
-const btn=(label,action,cls='',data='')=>`
-  <button
-    type="button"
-    class="${cls}"
-    data-action="${action}"
-    ${data}
-  >
-    ${label}
-  </button>
-`;
+const btn = (label,action,id='',cls='') =>
+  `<button type="button" class="${cls}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
 
-const attr=(k,v)=>
-  `data-${k}="${esc(v)}"`;
-
-// ==================================================
-// LOCAL STORAGE
-// ==================================================
-
-const read=(key,def)=>{
-  try{
-    return JSON.parse(
-      localStorage.getItem('sf:'+key)
-    )??def;
-  }catch{
-    return def;
-  }
-};
-
-const write=(key,v)=>{
-  try{
-    localStorage.setItem(
-      'sf:'+key,
-      JSON.stringify(v)
-    );
-
-    return true;
-
-  }catch{
-    return false;
-  }
-};
-
-let settings={...DEFAULT};
-
-let categories=[
-  'ทั่วไป','ร้านค้า','ตัวแทน','ประกาศ','โปรไฟล์'
-];
-
-let symbols={...SYMBOLS};
-let forms=[...SEED];
-let mine=[];
-let favorites=read('favorites',[]);
-let user=null;
-let token=read('token','');
-let page='home';
-let filter='ทั้งหมด';
-let search='';
-let sort='latest';
-let online=false;
-let adminData=null;
-let config={};
-let installPrompt=null;
+let settings = {...DEFAULT};
+let categories = [...CATS];
+let symbols = {...SYMBOLS};
+let forms = [...OFFLINE];
+let mine = [];
+let favorites = read('favorites',[]);
+let user = null;
+let token = read('token','');
+let page = 'home';
+let filter = 'ทั้งหมด';
+let query = '';
+let sort = 'latest';
+let visibleCount = 24;
+let online = false;
+let adminData = null;
+let adminCount = 40;
 let toastTimer;
+let installPrompt = null;
+let optOut = read('learnOptOut',false);
+let learningEnabled = true;
+let ticket = '';
+let ticketExpiry = 0;
+let ticketRequest = null;
 
-try{
-  localStorage.removeItem('sf:visitor');
-}catch{}
+const assets = new Map();
 
-const configured=()=>
-  /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/
-    .test(API_URL);
-
-// ==================================================
-// API
-// ==================================================
+// =====================================================
+// API CONNECTION
+// =====================================================
 
 async function api(action,data={}){
-  if(!configured()){
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API_URL)){
     throw Error('ยังไม่ได้ตั้งค่า GAS URL');
   }
 
-  const r=await fetch(API_URL,{
+  const r = await fetch(API_URL,{
     method:'POST',
     headers:{
       'Content-Type':'text/plain;charset=UTF-8'
     },
+    credentials:'omit',
+    redirect:'follow',
     body:JSON.stringify({
       action,
       token,
       ...data
-    }),
-    redirect:'follow',
-    credentials:'omit'
+    })
   });
 
   if(!r.ok){
-    throw Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้');
+    throw Error('เชื่อมต่อฐานข้อมูลไม่สำเร็จ');
   }
 
-  const j=await r.json();
+  const j = await r.json();
 
   if(!j.ok){
     throw Error(j.error||'เกิดข้อผิดพลาด');
@@ -1018,15 +988,15 @@ async function api(action,data={}){
   return j.data;
 }
 
-function toast(s){
-  $('toast').textContent=s;
+function toast(message){
+  $('toast').textContent=message;
   $('toast').hidden=false;
 
   clearTimeout(toastTimer);
 
   toastTimer=setTimeout(()=>{
     $('toast').hidden=true;
-  },3500);
+  },3200);
 }
 
 function dialog(html){
@@ -1037,38 +1007,26 @@ function dialog(html){
   }
 }
 
-function close(){
+function closeModal(){
   $('modal').close();
 }
 
-function error(e){
-  toast(e?.message||'เกิดข้อผิดพลาด');
-}
-
-async function safe(fn,el){
-  if(el)el.disabled=true;
+async function safe(fn,element){
+  if(element)element.disabled=true;
 
   try{
     await fn();
   }catch(e){
-    error(e);
+    toast(e.message||'เกิดข้อผิดพลาด');
   }finally{
-    if(el?.isConnected){
-      el.disabled=false;
+    if(element?.isConnected){
+      element.disabled=false;
     }
   }
 }
 
-// ==================================================
-// IMAGE ASSET
-// ==================================================
-
-const assets=new Map();
-
 async function imageURL(id){
-  if(assets.has(id)){
-    return assets.get(id);
-  }
+  if(assets.has(id))return assets.get(id);
 
   const r=await api('image',{id});
 
@@ -1079,91 +1037,40 @@ async function imageURL(id){
   return url;
 }
 
-async function resolveAsset(s){
-  return s?.startsWith('asset:')
-    ?imageURL(s.slice(6))
-    :/^https:\/\//.test(s||'')?s:'';
+async function asset(s){
+  if(String(s).startsWith('asset:')){
+    return imageURL(s.slice(6));
+  }
+
+  return /^https:\/\//.test(s||'')?s:'';
 }
 
 async function applySettings(){
   $('brand').textContent=settings.name;
 
   document.title=settings.name+
-    ' — แจกฟอร์มข้อความและสร้างซิมโบลฟรี';
+    ' — สร้างฟอร์มข้อความฟรี';
 
   try{
-    const l=await resolveAsset(settings.logo);
+    const l=await asset(settings.logo);
 
-    if(l){
-      $('logo').src=l;
-    }else{
-      $('logo').removeAttribute('src');
-    }
+    if(l)$('logo').src=l;
+    else $('logo').removeAttribute('src');
   }catch{}
 
   try{
-    const b=await resolveAsset(settings.background);
+    const b=await asset(settings.background);
 
     document.documentElement.style.setProperty(
-      '--bg',
-      b?`url(${JSON.stringify(b)})`:'none'
+      '--background',
+      b?'url('+JSON.stringify(b)+')':'none'
     );
   }catch{}
-}
-
-async function bootstrap(){
-  try{
-    const d=await api('bootstrap');
-
-    online=true;
-    learningEnabled=d.learningEnabled!==false;
-
-    settings=d.settings;
-
-    categories=d.categories.map(x=>x.name);
-
-    symbols=Object.fromEntries(
-      d.symbols.map(x=>[x.name,x.symbols])
-    );
-
-    forms=d.forms;
-    user=d.user;
-    config=d.config;
-
-    if(token&&!user){
-      token='';
-      mine=[];
-      assets.clear();
-
-      write('token','');
-    }
-
-    if(user){
-      await loadMine();
-    }
-
-    $('connection').hidden=true;
-
-    await applySettings();
-
-  }catch(e){
-    online=false;
-
-    $('connection').textContent=configured()
-      ?'เชื่อมต่อฐานข้อมูลไม่ได้ — ยังสร้างและคัดลอกบนเครื่องได้'
-      :'โหมดใช้งานบนเครื่อง — ตั้งค่า GAS URL เพื่อเปิดระบบสมาชิกและ Community';
-
-    $('connection').hidden=false;
-  }
-
-  renderNav();
-
-  if(page!=='edit'){
-    render();
-  }
 }
 
 async function loadMine(){
+  if(!user)return;
+
   const d=await api('mine');
 
   mine=d.forms;
@@ -1172,9 +1079,53 @@ async function loadMine(){
   write('favorites',favorites);
 }
 
-// ==================================================
+async function bootstrap(silent=false){
+  try{
+    const d=await api('bootstrap');
+
+    online=true;
+    settings=d.settings;
+    categories=d.categories.map(c=>c.name);
+    symbols=Object.fromEntries(
+      d.symbols.map(s=>[s.name,s.symbols])
+    );
+
+    forms=d.forms;
+    user=d.user;
+    learningEnabled=d.learningEnabled!==false;
+
+    if(token&&!user){
+      token='';
+      mine=[];
+      assets.clear();
+      write('token','');
+    }
+
+    if(user)await loadMine();
+
+    $('connection').hidden=true;
+
+    await applySettings();
+
+  }catch(e){
+    online=false;
+
+    $('connection').textContent=
+      'โหมดบนอุปกรณ์ — ยังสร้างและคัดลอกได้ แต่ยังเชื่อมต่อฐานข้อมูลไม่ได้';
+
+    $('connection').hidden=false;
+  }
+
+  renderNav();
+
+  if(page!=='edit'&&(!silent||page!=='admin')){
+    render();
+  }
+}
+
+// =====================================================
 // NAVIGATION
-// ==================================================
+// =====================================================
 
 function navItems(){
   return [
@@ -1183,405 +1134,226 @@ function navItems(){
     ['edit','สร้างฟอร์ม'],
     ['community','ชุมชน'],
     ['user','ของฉัน'],
-    ...(user?.admin
-      ?[['admin','แอดมิน']]
-      :[])
+    ...(user?.admin?[['admin','แอดมิน']]:[])
   ];
 }
 
 function renderNav(){
-  const nav=navItems().map(([id,label])=>`
-    <button
-      class="${page===id?'active':''}"
-      data-action="nav"
-      data-id="${id}"
-    >
-      ${icon(id)}
-      <span>${label}</span>
-    </button>
-  `).join('');
+  const html=navItems().map(([id,label])=>
+    btn(
+      icon(id)+' <span>'+label+'</span>',
+      'nav',
+      id,
+      page===id?'active':''
+    )
+  ).join('');
 
-  $('nav').innerHTML=nav;
-  $('bottom').innerHTML=nav;
+  $('nav').innerHTML=html;
+  $('bottom').innerHTML=html;
 
-  $('account').textContent=user
-    ?user.name:'เข้าสู่ระบบ';
+  $('account').textContent=user?user.name:'เข้าสู่ระบบ';
 }
 
 function go(p){
-  if(!navItems().some(n=>n[0]===p)){
-    return;
-  }
+  if(!navItems().some(x=>x[0]===p))return;
 
   page=p;
   filter='ทั้งหมด';
-  search='';
-  sort='latest';
+  query='';
+  visibleCount=24;
 
   renderNav();
   render();
 
-  window.scrollTo({
-    top:0,
-    behavior:'instant'
-  });
+  window.scrollTo(0,0);
 
-  if(p==='admin'&&user?.admin){
-    safe(async()=>{
-      adminData=await api('adminData');
-      learningAdmin=await api('learnAdmin');
-
-      if(page==='admin'){
-        renderAdmin();
-      }
-    });
+  if(p==='admin'){
+    safe(refreshAdmin);
   }
 }
 
-// ==================================================
-// FORM CARD
-// ==================================================
+function findForm(id){
+  return mine.find(f=>f.id===id)||
+    forms.find(f=>f.id===id)||
+    adminData?.forms.find(f=>f.id===id);
+}
 
-function formCard(f){
+const latest = a => [...a].sort(
+  (a,b)=>String(b.created||'').localeCompare(String(a.created||''))
+);
+
+const popular = a => [...a].sort(
+  (a,b)=>Number(b.copies||0)-Number(a.copies||0)
+);
+
+function card(f){
   return `
     <article class="card">
-
       <div class="row between">
-
-        <span class="tag">
-          ${esc(f.category)}
-        </span>
-
-        <span class="muted">
-          ${Number(f.copies||0).toLocaleString('th-TH')}
-          คัดลอก
-        </span>
-
+        <span class="tag">${esc(f.category)}</span>
+        <span class="muted">${Number(f.copies||0).toLocaleString('th-TH')} คัดลอก</span>
       </div>
 
-      <h3 class="mt-3">${esc(f.title)}</h3>
+      <h3 style="margin-top:10px">${esc(f.title)}</h3>
 
       <div class="snippet">${esc(f.text)}</div>
 
       <div class="row">
+        ${btn(icon('copy')+' คัดลอก','copyForm',f.id,'primary')}
+        ${btn(icon('edit')+' ใช้ฟอร์ม','useForm',f.id)}
+        ${btn(icon('heart'),'favorite',f.id,favorites.includes(f.id)?'active':'')}
 
-        ${btn(
-          icon('copy')+' คัดลอก',
-          'copyForm',
-          'primary',
-          attr('id',f.id)
-        )}
-
-        ${btn(
-          icon('edit')+' ใช้ฟอร์ม',
-          'useForm',
-          '',
-          attr('id',f.id)
-        )}
-
-        ${btn(
-          icon('heart'),
-          'favorite',
-          favorites.includes(f.id)?'danger':'',
-          attr('id',f.id)+' aria-label="รายการโปรด"'
-        )}
-
-        ${
-          user&&(
-            mine.some(m=>m.id===f.id)||
-            page==='admin'
-          )
-          ?btn(
-            'ลบ',
-            'deleteForm',
-            'danger',
-            attr('id',f.id)
-          )
+        ${user&&mine.some(m=>m.id===f.id)
+          ?btn('ลบ','deleteForm',f.id,'danger small')
           :''
         }
-
       </div>
 
-      <div class="status">
-        ${esc(f.author||'ฟอร์มส่วนตัว')}
+      <div class="muted" style="margin-top:8px">
+        ${esc(f.author||'Snisindy')}
         ${f.generated?' · Studio Generated':''}
       </div>
-
     </article>
   `;
 }
 
 function cards(a){
   return a.length
-    ?`<div class="cards">
-        ${a.map(formCard).join('')}
-      </div>`
+    ?`<div class="cards">${a.map(card).join('')}</div>`
     :'<div class="empty">ยังไม่มีฟอร์มในรายการนี้</div>';
 }
 
-const newest=a=>[...a].sort(
-  (a,b)=>String(b.created||'')
-    .localeCompare(String(a.created||''))
-);
-
-const popular=a=>[...a].sort(
-  (a,b)=>(b.copies||0)-(a.copies||0)
-);
-
-// ==================================================
-// PAGE RENDERER
-// ==================================================
+function section(title,a){
+  return `
+    <section>
+      <div class="heading">
+        <h2>${title}</h2>
+        ${btn('ดูทั้งหมด','nav','library','small')}
+      </div>
+      ${cards(a.slice(0,8))}
+    </section>
+  `;
+}
 
 function render(){
+  const app=$('app');
 
-  if(page==='edit'){
-    return renderEditor();
-  }
-
-  if(page==='admin'){
-    return renderAdmin();
-  }
+  if(page==='edit')return renderEditor();
+  if(page==='admin')return renderAdmin();
 
   if(page==='home'){
+    app.innerHTML=`
+      <div class="fade">
+        <section class="hero">
+          <div>
+            <div class="eyebrow">Your little text studio</div>
 
-    $('app').innerHTML=`
+            <h1>พื้นที่เล็ก ๆ<br>สำหรับข้อความสวย ๆ</h1>
 
-      <section class="hero">
-        <div>
+            <p>${esc(settings.description)}<br>
+              เลือกต้นแบบ ตกแต่ง และคัดลอกได้ทันที
+            </p>
 
-          <div class="eyebrow">
-            Your little text studio
+            <div class="row">
+              ${btn(icon('plus')+' เริ่มสร้างฟอร์ม','nav','edit','primary')}
+              ${btn('ดูคลังฟอร์ม','nav','library')}
+            </div>
           </div>
-
-          <h1>
-            พื้นที่เล็ก ๆ<br>
-            สำหรับข้อความสวย ๆ
-          </h1>
-
-          <p>
-            ${esc(settings.description)}
-            — ตกแต่งซิมโบล จัดข้อความ
-            และแชร์ฟอร์มของคุณได้ฟรี
-          </p>
-
-          <div class="actions">
-
-            ${btn(
-              icon('plus')+' เริ่มสร้างฟอร์ม',
-              'nav',
-              'primary',
-              attr('id','edit')
-            )}
-
-            ${btn(
-              'ดูคลังฟอร์ม',
-              'nav',
-              '',
-              attr('id','library')
-            )}
-
-          </div>
-
-        </div>
-      </section>
-
-      <div class="notice">
-        ${esc(settings.announcement)}
-      </div>
-
-      ${[
-        ['ฟอร์มแนะนำ',forms.filter(f=>f.featured)],
-        ['ฟอร์มล่าสุด',newest(forms)],
-        ['ฟอร์มยอดนิยม',popular(forms)]
-      ].map(([t,a])=>`
-
-        <section>
-
-          <div class="section-head">
-
-            <h2>${t}</h2>
-
-            ${btn(
-              'ดูทั้งหมด',
-              'nav',
-              'subtle',
-              attr('id','library')
-            )}
-
-          </div>
-
-          ${cards(a.slice(0,4))}
-
         </section>
 
-      `).join('')}
+        <div class="notice">
+          ${esc(settings.announcement)}
+        </div>
 
+        <div class="grid2">
+          <div class="panel">
+            <div class="muted">ฟอร์มในคลัง</div>
+            <h2>${forms.length.toLocaleString('th-TH')}</h2>
+          </div>
+
+          <div class="panel">
+            <div class="muted">Self-Learning Studio</div>
+            <h3>${learningEnabled?'อัปเดตทุก 10 นาที':'พักการเรียนรู้'}</h3>
+          </div>
+        </div>
+
+        ${section('ฟอร์มแนะนำ',forms.filter(f=>f.featured))}
+        ${section('ฟอร์มแอปพรีเมียม',forms.filter(f=>f.category==='พรีเมียมแอป'))}
+        ${section('ฟอร์มล่าสุด',latest(forms))}
+        ${section('ฟอร์มยอดนิยม',popular(forms))}
+      </div>
     `;
 
     return;
   }
 
   if(page==='user'){
+    const fav=[...forms,...mine.filter(m=>
+      !forms.some(f=>f.id===m.id)
+    )].filter(f=>favorites.includes(f.id));
 
-    const favoriteForms=[
-      ...forms,
-
-      ...mine.filter(m=>
-        !forms.some(f=>f.id===m.id)
-      )
-    ].filter(f=>favorites.includes(f.id));
-
-    $('app').innerHTML=`
-
-      <div class="section-head">
-
+    app.innerHTML=`
+      <div class="heading">
         <h2>พื้นที่ของฉัน</h2>
-
         ${user
           ?btn('ออกจากระบบ','logout')
-          :btn(
-            'เข้าสู่ระบบ Google',
-            'login',
-            'primary'
-          )
+          :btn('เข้าสู่ระบบ Google','login','','primary')
         }
-
       </div>
 
-      <p class="muted">
+      <p class="muted">${user?esc(user.name):'ยังใช้งานบนอุปกรณ์ได้โดยไม่สมัครสมาชิก'}</p>
 
-        ${user
-          ?'บันทึกบนบัญชี '+esc(user.name)
-          :'ยังใช้งานประวัติและรายการโปรดบนเครื่องนี้ได้'
-        }
-
-      </p>
-
-      <div class="section-head">
-        <h3>ฟอร์มของฉัน</h3>
-      </div>
-
+      <div class="heading"><h3>ฟอร์มของฉัน</h3></div>
       ${cards(mine)}
 
-      <div class="section-head">
-        <h3>รายการโปรด</h3>
-      </div>
+      <div class="heading"><h3>รายการโปรด</h3></div>
+      ${cards(fav)}
 
-      ${cards(favoriteForms)}
-
-      <div class="section-head">
-
-        <h3>ประวัติบนอุปกรณ์</h3>
-
-        ${btn(
-          'ล้างประวัติ',
-          'clearHistory',
-          'danger'
-        )}
-
+      <div class="heading">
+        <h3>ประวัติการใช้งาน</h3>
+        ${btn('ล้างประวัติ','clearHistory','','danger small')}
       </div>
 
       <div class="stack">
-
         ${read('history',[]).map((h,i)=>`
-
           <div class="panel row between">
-
             <div class="grow">
-
-              <strong>
-                ${esc(h.title||'ฟอร์มไม่มีชื่อ')}
-              </strong>
-
-              <div class="muted">
-                ${esc(
-                  new Date(h.time)
-                    .toLocaleString('th-TH')
-                )}
-              </div>
-
+              <strong>${esc(h.title)}</strong>
+              <div class="muted">${esc(new Date(h.time).toLocaleString('th-TH'))}</div>
             </div>
-
-            ${btn(
-              'เปิด',
-              'history',
-              '',
-              attr('id',i)
-            )}
-
+            ${btn('เปิด','history',i)}
           </div>
-
-        `).join('')||
-          '<div class="empty">ยังไม่มีประวัติ</div>'
-        }
-
+        `).join('')||'<div class="empty">ยังไม่มีประวัติ</div>'}
       </div>
-
     `;
 
     return;
   }
 
-  const title=page==='community'
-    ?'Community'
-    :'คลังฟอร์มข้อความ';
-
-  $('app').innerHTML=`
-
-    <div class="section-head">
-
-      <h2>${title}</h2>
-
-      ${btn(
-        icon('plus')+' สร้างฟอร์ม',
-        'nav',
-        'primary',
-        attr('id','edit')
-      )}
-
+  app.innerHTML=`
+    <div class="heading">
+      <h2>${page==='community'?'Community':'คลังฟอร์มข้อความ'}</h2>
+      ${btn(icon('plus')+' สร้างฟอร์ม','nav','edit','primary')}
     </div>
 
-    <p class="muted">
-
-      ${page==='community'
-        ?'ฟอร์มที่สมาชิกแบ่งปัน สามารถนำไปสร้างต่อได้'
-        :'ค้นหาฟอร์มพร้อมใช้งานตามหมวดหมู่'
-      }
-
-    </p>
-
     <div class="row">
-
-      <input
-        class="grow"
-        id="search"
-        type="search"
-        placeholder="ค้นหาฟอร์ม..."
-        value="${esc(search)}"
-      >
+      <input type="search" id="search" class="grow"
+        value="${esc(query)}"
+        placeholder="ค้นหาฟอร์ม เช่น Netflix, Canva, ตัวแทน">
 
       <select id="sort" style="width:auto">
         <option value="latest">ล่าสุด</option>
         <option value="popular">ยอดนิยม</option>
       </select>
-
     </div>
 
-    <div class="filters" id="filters">
-
+    <div class="filters">
       ${['ทั้งหมด',...categories].map(c=>
-        btn(
-          esc(c),
-          'filter',
-          c===filter?'active':'',
-          attr('id',c)
-        )
+        btn(esc(c),'filter',c,c===filter?'active':'')
       ).join('')}
-
     </div>
 
     <div id="results"></div>
-
   `;
 
   $('sort').value=sort;
@@ -1590,666 +1362,576 @@ function render(){
 }
 
 function renderResults(){
-  const list=forms.filter(f=>
-    (
-      page==='community'
-        ?f.visibility==='public'
-        :['template','public'].includes(f.visibility)
-    )&&
-    (
-      filter==='ทั้งหมด'||
-      f.category===filter
-    )&&
-    [f.title,f.text,f.category]
-      .join(' ')
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  let list=forms.filter(f=>
+    (page!=='community'||f.visibility==='public')&&
+    (filter==='ทั้งหมด'||f.category===filter)&&
+    [f.title,f.category,f.text].join(' ')
+      .toLowerCase().includes(query.toLowerCase())
   );
 
-  $('results').innerHTML=cards(
-    sort==='popular'
-      ?popular(list)
-      :newest(list)
-  );
+  list=sort==='popular'?popular(list):latest(list);
+
+  $('results').innerHTML=`
+    <p class="muted">พบ ${list.length} ฟอร์ม</p>
+    ${cards(list.slice(0,visibleCount))}
+    ${list.length>visibleCount
+      ?`<div class="heading">${btn('แสดงเพิ่มเติม','more')}</div>`
+      :''
+    }
+  `;
 }
 
-// ==================================================
-// FORM EDITOR STATE
-// ==================================================
+// =====================================================
+// EASY STUDIO
+// =====================================================
+
+const MARKS={
+  plain:[['\u0741','\u0307'],['\u0742','\u032b']],
+  minimal:[['\u0307'],['\u0323']],
+  sweet:[['\u030a','\u0741'],['\u0325','\u0742']],
+  star:[['\u0307','\u030a'],['\u0323','\u032b']],
+  ribbon:[['\u0741'],['\u0742']]
+};
+
+const PAIRS={
+  none:['',''],
+  heart:['♡','♡'],
+  ribbon:['୨୧','୨୧'],
+  star:['✧','✧'],
+  bracket:['꒰','꒱']
+};
+
+const SAFE_SYMBOLS=[
+  '♡','୨୧','𐙚','⊹','✧','౨ৎ','𓂃','❀','☆'
+];
 
 const fresh=()=>({
+  id:'',
   title:'ฟอร์มของฉัน',
   category:'ทั่วไป',
-
-  blocks:[
-    'กฎกลุ่มตัวแทนแอพ\nชื่อร้าน :\nช่องทางติดต่อ :'
-  ],
-
-  density:0,
+  blocks:['♡ Retweet Rate ꒰ X only ꒱\n⠀เฉพาะแพลตฟอร์ม Twitter (X)\n\n⠀รีโพสต์ ┈ 1.50 ฿\n⠀คอมเมนต์ ┈ 2.50 ฿\n⠀หาคนเข้ากลุ่ม ┈ 3.00 ฿ / คน'],
+  density:18,
   position:'mixed',
-  seed:13,
+  style:'plain',
+  font:'sansbold',
+  wrap:'none',
   align:'left',
-  columns:false,
-  delimiter:':',
+  columns:true,
+  delimiter:'┈',
+  divider:'┈',
+  dividerWidth:18,
   letter:0,
   line:0,
-  font:'normal',
-  style:'plain',
-  divider:'─',
-  dividerWidth:18,
-  wrap:'none',
+  seed:13,
   imageId:'',
   imageData:'',
-  id:'',
-  featured:false,
-  visibility:'private'
+  visibility:'private',
+  featured:false
 });
 
-const clamp=(x,min,max)=>
-  Math.max(
-    min,
-    Math.min(max,Number(x)||0)
-  );
+function normalize(value){
+  const d=fresh();
 
-function normalize(d){
-  const f=fresh();
-
-  if(!d||typeof d!=='object'){
-    return f;
-  }
+  if(!value||typeof value!=='object')return d;
 
   for(const k of [
-    'title','category','delimiter',
-    'divider','imageId','id'
+    'id','title','category','imageId','visibility'
   ]){
-    if(typeof d[k]==='string'){
-      f[k]=d[k].slice(0,100);
+    if(typeof value[k]==='string'){
+      d[k]=value[k].slice(0,100);
     }
   }
 
-  if(
-    typeof d.imageData==='string'&&
-    /^data:image\/(png|jpeg|webp|gif);base64,/
-      .test(d.imageData)&&
-    d.imageData.length<2000000
-  ){
-    f.imageData=d.imageData;
+  if(Array.isArray(value.blocks)){
+    d.blocks=value.blocks.slice(0,30)
+      .map(s=>String(s).slice(0,16000));
   }
 
-  if(Array.isArray(d.blocks)){
-    f.blocks=d.blocks
-      .slice(0,30)
-      .map(x=>String(x).slice(0,16000));
-  }
+  if(!d.blocks.length)d.blocks=[''];
 
-  if(!f.blocks.length){
-    f.blocks=[''];
+  const options={
+    position:['mixed','top','bottom'],
+    style:Object.keys(MARKS),
+    font:['normal','sansbold','bold','mono','italic','script','double','circled','fullwidth'],
+    wrap:Object.keys(PAIRS),
+    align:['left','center','right'],
+    delimiter:['┈',':','|','·'],
+    divider:['─','━','┈','┄','═','♡','✧']
+  };
+
+  for(const [k,a] of Object.entries(options)){
+    if(a.includes(value[k]))d[k]=value[k];
   }
 
   for(const [k,min,max] of [
     ['density',0,100],
-    ['seed',0,2147483647],
+    ['dividerWidth',5,40],
     ['letter',0,4],
-    ['line',0,3],
-    ['dividerWidth',3,60]
+    ['line',0,2],
+    ['seed',0,2147483647]
   ]){
-    f[k]=Math.round(
-      clamp(d[k]??f[k],min,max)
-    );
+    d[k]=Math.round(clamp(value[k]??d[k],min,max));
   }
 
-  const options={
-    position:['top','bottom','mixed'],
-    align:['left','center','right'],
-    font:[
-      'normal','bold','italic','script',
-      'double','mono','circled','fullwidth'
-    ],
-    style:[
-      'plain','sweet','star','ribbon','minimal'
-    ],
-    wrap:[
-      'none','heart','ribbon','bracket','star'
-    ],
-    visibility:['private','public','template']
-  };
+  d.columns=value.columns!==false;
+  d.featured=!!value.featured;
 
-  for(const [k,a] of Object.entries(options)){
-    if(a.includes(d[k])){
-      f[k]=d[k];
-    }
+  if(
+    typeof value.imageData==='string'&&
+    /^data:image\/(png|jpeg|webp|gif);base64,/.test(value.imageData)&&
+    value.imageData.length<2000000
+  ){
+    d.imageData=value.imageData;
   }
 
-  f.columns=!!d.columns;
-  f.featured=!!d.featured;
-
-  return f;
+  return d;
 }
 
 let design=normalize(read('draft',null));
-
 let undo=[];
 let redo=[];
 let selected=0;
-let selection=null;
-let persistTimer;
+let cursor=null;
 let output='';
-let dragIndex=null;
+let saveTimer;
+let inputCheckpoint=null;
 
-const copyDesign=()=>
-  JSON.parse(JSON.stringify(design));
+function clone(d=design){
+  return JSON.parse(JSON.stringify(d));
+}
 
 function checkpoint(){
-  undo.push(copyDesign());
+  undo.push(clone());
 
-  if(undo.length>35){
-    undo.shift();
-  }
+  if(undo.length>30)undo.shift();
 
   redo=[];
 }
 
 function saveLocal(){
-  clearTimeout(persistTimer);
+  clearTimeout(saveTimer);
 
-  persistTimer=setTimeout(()=>{
+  saveTimer=setTimeout(()=>{
     const ok=write('draft',design);
 
     if($('saveStatus')){
       $('saveStatus').textContent=ok
-        ?'บันทึกอัตโนมัติบนเครื่องแล้ว'
-        :'พื้นที่จัดเก็บไม่พอ — กรุณาส่งออกไฟล์';
+        ?'บันทึกแบบร่างบนอุปกรณ์แล้ว'
+        :'พื้นที่จัดเก็บไม่เพียงพอ';
     }
-
   },250);
 }
 
-function change(fn,rerender=false){
+function change(fn,full=false){
   checkpoint();
 
   fn(design);
 
-  if(rerender){
-    renderEditor();
-  }else{
-    updatePreview();
-  }
+  if(full)renderEditor();
+  else updatePreview();
 
   saveLocal();
 }
 
-function historyStep(which){
-  const source=which==='undo'?undo:redo;
-  const target=which==='undo'?redo:undo;
+function historyStep(type){
+  const from=type==='undo'?undo:redo;
+  const to=type==='undo'?redo:undo;
 
-  if(!source.length)return;
+  if(!from.length)return;
 
-  target.push(copyDesign());
+  to.push(clone());
 
-  design=source.pop();
+  design=from.pop();
 
-  selected=Math.min(
-    selected,
-    design.blocks.length-1
-  );
-
-  selection=null;
+  selected=Math.min(selected,design.blocks.length-1);
+  cursor=null;
 
   renderEditor();
   saveLocal();
 }
 
-// ==================================================
-// UNICODE ENGINE
-// ==================================================
+// =====================================================
+// NATURAL RANDOM DECORATION
+// =====================================================
 
 const segmenter=typeof Intl.Segmenter==='function'
-  ?new Intl.Segmenter(
-    'th',
-    {granularity:'grapheme'}
-  )
+  ?new Intl.Segmenter('th',{granularity:'grapheme'})
   :null;
 
 function graphemes(s){
   if(segmenter){
-    return Array.from(
-      segmenter.segment(s),
-      v=>v.segment
-    );
+    return Array.from(segmenter.segment(s),x=>x.segment);
   }
 
-  const out=[];
+  const a=[];
 
   for(const c of s){
     if(
-      out.length&&(
+      a.length&&
+      (
         /\p{M}|\u200d|\ufe0f/u.test(c)||
-        out[out.length-1].endsWith('\u200d')
+        a[a.length-1].endsWith('\u200d')
       )
     ){
-      out[out.length-1]+=c;
+      a[a.length-1]+=c;
     }else{
-      out.push(c);
+      a.push(c);
     }
   }
 
-  return out;
+  return a;
 }
 
-const styleMarks={
-  plain:[
-    ['\u0741','\u0307'],
-    ['\u0742','\u0323']
-  ],
-  sweet:[
-    ['\u05c1','\u030a'],
-    ['\u05c5','\u0325']
-  ],
-  star:[
-    ['\u0307','\u030a'],
-    ['\u0323','\u0325']
-  ],
-  ribbon:[
-    ['\u0741'],
-    ['\u0742']
-  ],
-  minimal:[
-    ['\u0307'],
-    ['\u0323']
-  ]
-};
-
 function rng(seed){
-  let s=seed>>>0;
+  let n=seed>>>0;
 
-  return ()=>{
-    s=(
-      Math.imul(s,1664525)+1013904223
-    )>>>0;
-
-    return s/4294967296;
+  return()=>{
+    n=(Math.imul(n,1664525)+1013904223)>>>0;
+    return n/4294967296;
   };
 }
 
-// ==================================================
-// FANCY ENGLISH FONTS
-// ==================================================
-
-const fontBases={
-  bold:[0x1d400,0x1d41a,0x1d7ce],
-  italic:[0x1d434,0x1d44e,null],
-  script:[0x1d49c,0x1d4b6,null],
-  double:[0x1d538,0x1d552,0x1d7d8],
-  mono:[0x1d670,0x1d68a,0x1d7f6],
-  circled:[0x24b6,0x24d0,0x2460],
-  fullwidth:[0xff21,0xff41,0xff10]
-};
-
-const exceptions={
-  italic:{h:'ℎ'},
-  script:{
-    B:'ℬ',E:'ℰ',F:'ℱ',
-    H:'ℋ',I:'ℐ',L:'ℒ',
-    M:'ℳ',R:'ℛ',e:'ℯ',
-    g:'ℊ',o:'ℴ'
-  },
-  double:{
-    C:'ℂ',H:'ℍ',N:'ℕ',
-    P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'
-  }
-};
-
 function fancy(s,style){
-  const b=fontBases[style];
+  const bases={
+    sansbold:[0x1d5d4,0x1d5ee,0x1d7ec],
+    bold:[0x1d400,0x1d41a,0x1d7ce],
+    mono:[0x1d670,0x1d68a,0x1d7f6],
+    italic:[0x1d434,0x1d44e],
+    script:[0x1d49c,0x1d4b6],
+    double:[0x1d538,0x1d552,0x1d7d8],
+    circled:[0x24b6,0x24d0],
+    fullwidth:[0xff21,0xff41,0xff10]
+  };
+
+  const exceptions={
+    italic:{h:'ℎ'},
+    script:{
+      B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',
+      L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'
+    },
+    double:{
+      C:'ℂ',H:'ℍ',N:'ℕ',
+      P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'
+    }
+  };
+
+  const b=bases[style];
 
   if(!b)return s;
 
   return s.replace(/[A-Za-z0-9]/g,c=>{
-
     if(exceptions[style]?.[c]){
       return exceptions[style][c];
     }
 
     const n=c.charCodeAt(0);
 
-    if(n>=65&&n<=90){
-      return String.fromCodePoint(b[0]+n-65);
-    }
-
-    if(n>=97&&n<=122){
+    if(n>=97){
       return String.fromCodePoint(b[1]+n-97);
     }
 
-    if(style==='circled'){
-      return c==='0'
-        ?'⓪'
-        :String.fromCodePoint(0x2460+n-49);
+    if(n>=65){
+      return String.fromCodePoint(b[0]+n-65);
     }
 
-    return b[2]
-      ?String.fromCodePoint(b[2]+n-48)
-      :c;
+    if(style==='circled'){
+      return c==='0'?'⓪':
+        String.fromCodePoint(0x2460+Number(c)-1);
+    }
+
+    return b[2]?String.fromCodePoint(b[2]+n-48):c;
   });
 }
 
-// ==================================================
-// SYMBOL DECORATION
-// ==================================================
+function scatter(text,d){
+  const a=graphemes(text);
+  const random=rng(d.seed);
+  const eligible=[];
+  const near=/[\u0e31\u0e33-\u0e3a\u0e47-\u0e4e]/u;
 
-function decorate(raw,d,random){
-  const g=graphemes(raw);
-  const marks=styleMarks[d.style]||styleMarks.plain;
+  const latin=c=>
+    /^[A-Za-z]$/.test(c.normalize('NFKC'));
 
-  return g.map((c,i)=>{
-
-    let t=fancy(c,d.font);
-
-    const prev=g[i-1]||'';
-    const next=g[i+1]||'';
-
-    const thaiConsonant=/^[ก-ฮ]$/.test(c);
-    const english=/^[A-Za-z0-9]$/.test(c);
-
-    const thaiNear=
-      /[\u0e31\u0e33-\u0e3a\u0e47-\u0e4e]/u;
-
-    const safeMark=
-      (thaiConsonant||english)&&
-      !(/\p{M}/u.test(c))&&
-      (
-        !thaiConsonant||
-        !thaiNear.test(prev+next)
-      );
+  a.forEach((c,i)=>{
+    const thai=/^[ก-ฮ]$/u.test(c);
 
     if(
-      safeMark&&
-      random()*100<d.density
-    ){
-      const side=d.position==='mixed'
-        ?random()<.5?0:1
-        :d.position==='top'?0:1;
-
-      const bank=marks[side];
-
-      t+=bank[
-        Math.floor(random()*bank.length)
-      ];
-    }
-
-    const nextSafe=
-      next&&
-      !/\s|\p{M}|[\u0e30-\u0e4e]/u.test(next)&&
-      !/[\u0e40-\u0e44]/u.test(c);
-
-    if(
-      d.letter&&
-      nextSafe&&
-      !/\s/u.test(c)&&
+      (thai||latin(c))&&
+      !/\p{M}/u.test(c)&&
       !(
-        thaiConsonant&&
-        /^[\u0e30-\u0e45]/u.test(next)
+        thai&&near.test(
+          (a[i-1]||'')+(a[i+1]||'')
+        )
       )
     ){
+      eligible.push(i);
+    }
+  });
+
+  for(let i=eligible.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1));
+    [eligible[i],eligible[j]]=[eligible[j],eligible[i]];
+  }
+
+  const count=Math.round(
+    eligible.length*clamp(d.density,0,100)/100
+  );
+
+  const chosen=new Set();
+
+  for(const i of eligible){
+    if(chosen.size>=count)break;
+
+    if(!chosen.has(i-1)&&!chosen.has(i+1)){
+      chosen.add(i);
+    }
+  }
+
+  for(const i of eligible){
+    if(chosen.size>=count)break;
+    chosen.add(i);
+  }
+
+  let top=0;
+  let bottom=0;
+
+  const marks=MARKS[d.style]||MARKS.plain;
+
+  const result=a.map((c,i)=>{
+    let t=fancy(c,d.font);
+
+    if(chosen.has(i)){
+      const up=d.position==='top'
+        ?true
+        :d.position==='bottom'
+          ?false
+          :top===bottom
+            ?random()<.5
+            :top<bottom;
+
+      const bank=marks[up?0:1];
+
+      t+=bank[Math.floor(random()*bank.length)];
+
+      if(up)top++;
+      else bottom++;
+    }
+
+    if(d.letter&&latin(c)&&latin(a[i+1]||'')){
       t+='\u200a'.repeat(d.letter);
     }
 
     return t;
-
   }).join('');
+
+  return {text:result,top,bottom};
 }
 
-// ==================================================
-// CANVAS WIDTH MEASUREMENT
-// ==================================================
+// =====================================================
+// CANVAS SMART ALIGNMENT
+// =====================================================
 
-const measureCanvas=
-  document.createElement('canvas');
+const canvas=document.createElement('canvas');
+const ctx=canvas.getContext('2d');
 
-const measureCtx=
-  measureCanvas.getContext('2d');
-
-const PREVIEW_FONT=
-  '16px "Noto Sans Thai", sans-serif';
+const FONT='16px "Noto Sans Thai",sans-serif';
 
 function width(s){
-  measureCtx.font=PREVIEW_FONT;
-
-  return measureCtx.measureText(s).width;
+  ctx.font=FONT;
+  return ctx.measureText(s).width;
 }
 
-function pad(px){
+function padding(px){
   if(px<=0)return '';
 
-  let r='';
+  let s='';
 
-  for(const c of [
-    '\u2002','\u2009','\u200a'
-  ]){
+  for(const c of ['\u2002','\u2009','\u200a']){
     const w=width(c);
 
     if(w>0){
       const n=Math.max(
         0,
-        Math.min(
-          150,
-          Math.floor((px+.15)/w)
-        )
+        Math.min(180,Math.floor((px+.1)/w))
       );
 
-      r+=c.repeat(n);
+      s+=c.repeat(n);
       px-=n*w;
     }
   }
 
-  return r;
+  return s;
 }
 
-function alignLines(lines,d){
-  if(!lines.length)return lines;
+function alignText(text,d){
+  let lines=text.split('\n');
 
-  let a=[...lines];
+  const parts=lines.map(s=>{
+    const i=s.indexOf(d.delimiter);
 
-  if(d.columns&&d.delimiter){
+    return i<0?null:[
+      s.slice(0,i).trimEnd(),
+      s.slice(i+d.delimiter.length).trimStart()
+    ];
+  });
 
-    const parts=a.map(
-      l=>l.split(d.delimiter)
+  if(d.columns){
+    const max=Math.max(
+      0,
+      ...parts.filter(Boolean).map(x=>width(x[0]))
     );
 
-    const count=Math.min(
-      12,
-      Math.max(
-        ...parts.map(p=>p.length)
-      )
+    lines=lines.map((s,i)=>parts[i]
+      ?parts[i][0]+
+        padding(max-width(parts[i][0]))+
+        ' '+d.delimiter+' '+parts[i][1]
+      :s
     );
-
-    const widths=Array.from(
-      {length:count-1},
-
-      (_,i)=>Math.max(
-        0,
-        ...parts
-          .filter(p=>p.length>i+1)
-          .map(p=>width(p[i].trim()))
-      )
-    );
-
-    a=parts.map((p,i)=>{
-
-      if(p.length<2){
-        return a[i];
-      }
-
-      return p.map((v,j)=>{
-
-        if(
-          j<Math.min(
-            p.length-1,
-            widths.length
-          )
-        ){
-          return v.trim()+
-            pad(widths[j]-width(v.trim()))+
-            ' '+d.delimiter+' ';
-        }
-
-        if(
-          j>=widths.length&&
-          j<p.length-1
-        ){
-          return v+d.delimiter;
-        }
-
-        return v.trimStart();
-
-      }).join('');
-    });
   }
 
   if(d.align!=='left'){
+    const max=Math.max(0,...lines.map(width));
 
-    const max=Math.max(0,...a.map(width));
-
-    a=a.map(l=>
-      l
-        ?pad(
-          (max-width(l))/
-          (d.align==='center'?2:1)
-        )+l
-        :l
+    const group=Math.max(
+      0,
+      ...lines.filter((s,i)=>d.columns&&parts[i]).map(width)
     );
+
+    lines=lines.map((s,i)=>{
+      if(!s.trim())return s;
+
+      const w=d.columns&&parts[i]?group:width(s);
+
+      return padding(
+        (max-w)/(d.align==='center'?2:1)
+      )+s;
+    });
   }
 
-  return a;
+  return lines.join('\n');
 }
 
-const pairs={
-  none:['',''],
-  heart:['♡','♡'],
-  ribbon:['୨୧','୨୧'],
-  bracket:['「','」'],
-  star:['✧','✧']
-};
+function makeOutput(d=design){
+  const raw=d.blocks.join('\n');
 
-function makeOutput(d){
-  const original=d.blocks.join('\n');
-
-  if(original.length>16000){
-    throw Error('ข้อความรวมต้องไม่เกิน 16,000 ตัวอักษร');
+  if(raw.length>16000){
+    throw Error('ข้อความยาวเกิน 16,000 ตัวอักษร');
   }
 
-  const random=rng(d.seed);
-  const pair=pairs[d.wrap]||pairs.none;
+  const r=scatter(raw,d);
 
-  const lines=original.split('\n').map(l=>{
+  let text=r.text;
 
-    let t=decorate(l,d,random);
+  const pair=PAIRS[d.wrap]||PAIRS.none;
 
-    if(t.trim()&&d.wrap!=='none'){
-      t=pair[0]+' '+t+' '+pair[1];
-    }
+  if(d.wrap!=='none'){
+    text=text.split('\n').map((s,i)=>
+      i===0&&s.trim()
+        ?pair[0]+' '+s+' '+pair[1]
+        :s
+    ).join('\n');
+  }
 
-    return t;
-  });
+  text=alignText(text,d);
 
-  return alignLines(lines,d).join(
-    '\n'.repeat(d.line+1)
-  );
+  text=text.split('\n').join('\n'.repeat(d.line+1));
+
+  return {
+    text,
+    top:r.top,
+    bottom:r.bottom
+  };
 }
 
-// ==================================================
-// EDITOR UI HELPERS
-// ==================================================
+// =====================================================
+// EDITOR UI
+// =====================================================
 
-function selectOptions(arr,v){
-  return arr.map(x=>{
+const PRESETS=[
+  {
+    id:'natural',
+    name:'Natural',
+    sample:'𝗔݁𝗮 𝗕݂𝗯',
+    values:{density:18,style:'plain',font:'sansbold',wrap:'none',position:'mixed'}
+  },
+  {
+    id:'clean',
+    name:'Clean',
+    sample:'Aa Bb',
+    values:{density:0,font:'normal',wrap:'none'}
+  },
+  {
+    id:'ribbon',
+    name:'Ribbon',
+    sample:'୨୧ Aa ୨୧',
+    values:{density:15,style:'ribbon',font:'sansbold',wrap:'ribbon',position:'mixed'}
+  },
+  {
+    id:'sweet',
+    name:'Sweet',
+    sample:'♡ Ȧa ♡',
+    values:{density:20,style:'sweet',font:'normal',wrap:'heart',position:'mixed'}
+  },
+  {
+    id:'star',
+    name:'Starry',
+    sample:'✧ Ạa ✧',
+    values:{density:22,style:'star',font:'sansbold',wrap:'star',position:'mixed'}
+  },
+  {
+    id:'minimal',
+    name:'Minimal',
+    sample:'꒰ Aa ꒱',
+    values:{density:10,style:'minimal',font:'normal',wrap:'bracket',position:'mixed'}
+  }
+];
 
-    const [id,label]=Array.isArray(x)
-      ?x:[x,x];
+function options(items,current){
+  return items.map(x=>{
+    const [v,l]=Array.isArray(x)?x:[x,x];
 
-    return `
-      <option
-        value="${esc(id)}"
-        ${id===v?'selected':''}
-      >
-        ${esc(label)}
-      </option>
-    `;
-
+    return `<option value="${esc(v)}" ${v===current?'selected':''}>${esc(l)}</option>`;
   }).join('');
 }
 
-const control=(k,label,body)=>`
-  <label for="d-${k}">${label}</label>
-  ${body}
-`;
+function selectField(k,label,items){
+  return `
+    <div>
+      <label for="d-${k}">${label}</label>
+      <select id="d-${k}" data-key="${k}">
+        ${options(items,design[k])}
+      </select>
+    </div>
+  `;
+}
 
-const sel=(k,arr,label)=>control(
-  k,label,
-  `
-    <select id="d-${k}" data-key="${k}">
-      ${selectOptions(arr,design[k])}
-    </select>
-  `
-);
+function rangeField(k,label,max){
+  return `
+    <div>
+      <div class="row between">
+        <label for="d-${k}">${label}</label>
+        <span id="v-${k}" class="muted">${design[k]}${k==='density'?'%':''}</span>
+      </div>
 
-const range=(k,label,max)=>control(
-  k,
-  `
-    ${label}
-
-    <span class="muted" id="v-${k}">
-      ${design[k]}${k==='density'?'%':''}
-    </span>
-  `,
-  `
-    <input
-      id="d-${k}"
-      type="range"
-      data-key="${k}"
-      min="0"
-      max="${max}"
-      value="${design[k]}"
-    >
-  `
-);
-
-const field=(k,label)=>control(
-  k,label,
-  `
-    <input
-      id="d-${k}"
-      data-key="${k}"
-      type="text"
-      maxlength="${k==='title'?100:12}"
-      value="${esc(design[k])}"
-    >
-  `
-);
-
-// ==================================================
-// EDITOR PAGE
-// ==================================================
+      <input id="d-${k}" data-key="${k}"
+        type="range" min="0" max="${max}" value="${design[k]}">
+    </div>
+  `;
+}
 
 function renderEditor(){
-
   if(!categories.includes(design.category)){
     design.category=categories[0]||'ทั่วไป';
   }
 
   $('app').innerHTML=`
-
-    <div class="section-head">
-
+    <div class="heading">
       <div>
-        <div class="eyebrow">Text editor</div>
+        <div class="eyebrow">Easy Studio</div>
         <h2>สร้างฟอร์มของคุณ</h2>
       </div>
 
-      <div class="row">
-        ${btn('สไตล์ที่ใช้บ่อย','learnPreference')}
-        ${btn('ฟอร์มใหม่','new')}
-      </div>
-
+      ${btn('ฟอร์มใหม่','new')}
     </div>
 
     <div class="editor">
@@ -2258,307 +1940,199 @@ function renderEditor(){
 
         <section class="panel">
 
-          <div class="row between">
+          <div class="step">
+            <span class="step-number">01</span>
+            <h3>เลือกต้นแบบและแก้ข้อความ</h3>
+          </div>
 
-            <h3>ข้อความต้นฉบับ</h3>
+          <input type="search" id="templateSearch"
+            placeholder="ค้นหาต้นแบบ เช่น Netflix">
+
+          <select id="templateSelect" style="margin-top:7px">
+            <option value="">เลือกฟอร์มสำเร็จรูป</option>
+
+            ${categories.map(c=>`
+              <optgroup label="${esc(c)}">
+                ${forms.filter(f=>f.category===c).map(f=>
+                  `<option value="${esc(f.id)}">${esc(f.title)}</option>`
+                ).join('')}
+              </optgroup>
+            `).join('')}
+          </select>
+
+          <div class="grid2">
+            <div>
+              <label>ชื่อฟอร์ม</label>
+              <input type="text" data-key="title"
+                maxlength="100" value="${esc(design.title)}">
+            </div>
+
+            ${selectField('category','หมวดหมู่',categories)}
+          </div>
+
+          <div class="row between" style="margin-top:13px">
+            <strong>ข้อความต้นฉบับ</strong>
 
             <div class="row">
-
-              ${btn(
-                icon('undo'),
-                'undo',
-                '',
-                'aria-label="ย้อนกลับ"'
-              )}
-
-              ${btn(
-                icon('redo'),
-                'redo',
-                '',
-                'aria-label="ทำซ้ำ"'
-              )}
-
+              ${btn(icon('undo'),'undo','','small')}
+              ${btn(icon('redo'),'redo','','small')}
             </div>
-
           </div>
 
-          <div class="grid2">
-
-            ${field('title','ชื่อฟอร์ม')}
-
-            ${sel(
-              'category',
-              categories,
-              'หมวดหมู่'
-            )}
-
-          </div>
-
-          <div class="stack mt-3" id="blocks">
-
-            ${design.blocks.map((b,i)=>`
-
+          <div class="stack" style="margin-top:10px">
+            ${design.blocks.map((s,i)=>`
               <div class="block" data-block="${i}">
 
-                <div class="row">
-
-                  <button
-                    class="handle"
-                    data-drag="${i}"
-                    aria-label="ลากบล็อก ${i+1}"
-                  >
-                    ${icon('grip')}
-                  </button>
-
-                  <span class="muted grow">
-                    บล็อก ${i+1}
-                  </span>
-
-                  ${btn(
-                    '↑',
-                    'move',
-                    '',
-                    attr('id',i)+
-                    ' data-dir="-1" aria-label="เลื่อนขึ้น"'
-                  )}
-
-                  ${btn(
-                    '↓',
-                    'move',
-                    '',
-                    attr('id',i)+
-                    ' data-dir="1" aria-label="เลื่อนลง"'
-                  )}
-
-                  ${btn(
-                    icon('close'),
-                    'removeBlock',
-                    'danger',
-                    attr('id',i)+
-                    ' aria-label="ลบบล็อก"'
-                  )}
-
-                </div>
+                ${design.blocks.length>1?`
+                  <div class="row">
+                    <span class="muted grow">บล็อก ${i+1}</span>
+                    ${btn('↑','moveUp',i,'small')}
+                    ${btn('↓','moveDown',i,'small')}
+                    ${btn('ลบ','removeBlock',i,'small danger')}
+                  </div>
+                `:''}
 
                 <textarea
-                  aria-label="ข้อความบล็อก ${i+1}"
                   data-text="${i}"
                   maxlength="16000"
-                  rows="${Math.min(
-                    8,
-                    Math.max(
-                      3,b.split('\n').length
-                    )
-                  )}"
-                >${esc(b)}</textarea>
+                  rows="${Math.min(10,Math.max(5,s.split('\\n').length+1))}"
+                  placeholder="พิมพ์ข้อความที่ต้องการตกแต่ง">${esc(s)}</textarea>
 
               </div>
-
             `).join('')}
-
           </div>
 
           <div class="toolbar">
-
-            ${btn(
-              icon('plus')+' เพิ่มบล็อก',
-              'addBlock'
-            )}
-
-            ${btn(
-              'แทรกเส้นคั่น',
-              'addDivider'
-            )}
-
-            ${btn(
-              'ลบซิมโบลที่สร้าง',
-              'clearMarks'
-            )}
-
-            ${btn(
-              icon('image')+' เพิ่มรูป',
-              'chooseImage'
-            )}
-
+            ${btn(icon('plus')+' เพิ่มบล็อก','addBlock')}
+            ${btn(icon('image')+' เพิ่มรูป','chooseImage')}
+            ${btn('แทรกเส้นคั่น','divider')}
           </div>
 
-          <input
-            id="editorFile"
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/gif"
-            hidden
-          >
-
-          <div class="muted">
-            ลากที่ไอคอนจับเพื่อสลับบล็อก
-            หรือใช้ปุ่มลูกศร
-            · รูปแสดงในตัวอย่างและ PNG
-          </div>
+          <input id="editorFile" type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 
         </section>
 
         <section class="panel">
 
-          <h3>ตกแต่งซิมโบล</h3>
-
-          <div class="grid2">
-
-            ${sel('style',[
-              ['plain','ดั้งเดิม'],
-              ['sweet','หวาน'],
-              ['star','ประกาย'],
-              ['ribbon','ริบบิ้น'],
-              ['minimal','มินิมอล']
-            ],'สไตล์')}
-
-            ${sel('position',[
-              ['top','บน'],
-              ['bottom','ล่าง'],
-              ['mixed','ผสม']
-            ],'ตำแหน่ง')}
-
+          <div class="step">
+            <span class="step-number">02</span>
+            <h3>เลือกสไตล์ที่ชอบ</h3>
           </div>
 
-          ${range(
-            'density',
-            'ความหนาแน่น',
-            100
-          )}
-
-          <div class="toolbar">
-
-            ${btn(
-              icon('shuffle')+' สุ่มใหม่',
-              'randomize',
-              'primary'
-            )}
-
-            ${btn(
-              'คืนข้อความต้นฉบับ',
-              'resetDecoration'
-            )}
-
+          <div class="styles">
+            ${PRESETS.map(p=>`
+              <button type="button"
+                data-action="preset"
+                data-id="${p.id}">
+                <strong>${p.sample}</strong>
+                <small>${p.name}</small>
+              </button>
+            `).join('')}
           </div>
 
-          ${sel('font',[
-            ['normal','ปกติ'],
-            ['bold','Bold'],
-            ['italic','Italic'],
-            ['script','Script'],
-            ['double','Double-struck'],
-            ['mono','Monospace'],
-            ['circled','Circled'],
-            ['fullwidth','Fullwidth']
-          ],'ฟอนต์อังกฤษ')}
-
-          ${sel('wrap',[
-            ['none','ไม่ใส่'],
-            ['heart','♡ ข้อความ ♡'],
-            ['ribbon','୨୧ ข้อความ ୨୧'],
-            ['bracket','「ข้อความ」'],
-            ['star','✧ ข้อความ ✧']
-          ],'ซิมโบลคู่ซ้าย–ขวา')}
-
-        </section>
-
-        <section class="panel">
-
-          <h3>จัดสมมาตร</h3>
-
-          ${sel('align',[
-            ['left','ชิดซ้าย'],
-            ['center','กึ่งกลาง'],
-            ['right','ชิดขวา']
-          ],'แนวข้อความ')}
-
-          <label>
-
-            <input
-              type="checkbox"
-              data-key="columns"
-              ${design.columns?'checked':''}
-            >
-
-            จัดเครื่องหมายคั่น / คอลัมน์ให้ตรงกัน
-
-          </label>
-
-          <div class="grid2">
-
-            ${field(
-              'delimiter',
-              'เครื่องหมายคั่น'
-            )}
-
-            ${sel(
-              'divider',
-              ['─','━','┄','┈','═','♡','✧'],
-              'เส้นคั่น'
-            )}
-
-          </div>
-
-          <label for="d-dividerWidth">
-            ความยาวเส้นคั่น
-          </label>
-
-          <input
-            id="d-dividerWidth"
-            type="number"
-            data-key="dividerWidth"
-            min="3"
-            max="60"
-            value="${design.dividerWidth}"
-          >
-
-          ${range(
-            'letter',
-            'ระยะห่างตัวอักษร',
-            4
-          )}
-
-          ${range(
-            'line',
-            'จำนวนบรรทัดว่าง',
-            3
-          )}
+          ${rangeField('density','ความหนาแน่นของจุด',100)}
 
           <p class="muted">
-            ใช้ความกว้างจริงจาก Canvas
-            และช่องว่าง Unicode
-            แอปปลายทางอาจแสดงผลต่างกัน
+            แนะนำ 12–25% สำหรับจุดแบบธรรมชาติ
+            ระบบสุ่มบนและล่างให้จำนวนต่างกันไม่เกินหนึ่งจุด
+            เมื่อเลือกตำแหน่งผสม
           </p>
 
+          <div class="toolbar">
+            ${btn(icon('shuffle')+' สุ่มใหม่','random','','primary')}
+            ${btn('ล้างจุด','clearMarks')}
+            ${btn('สไตล์ที่ใช้บ่อย','learnPreference')}
+          </div>
+
         </section>
 
-        <section class="panel">
+        <details>
 
-          <h3>คลังซิมโบล</h3>
+          <summary>ปรับแต่งขั้นสูง</summary>
 
-          ${Object.entries(symbols).map(([k,v])=>`
+          <div class="grid2">
+            ${selectField('style','ประเภทซิมโบล',[
+              ['plain','Natural'],
+              ['minimal','Minimal'],
+              ['sweet','Sweet'],
+              ['star','Starry'],
+              ['ribbon','Ribbon']
+            ])}
 
-            <div>
+            ${selectField('position','ตำแหน่งจุด',[
+              ['mixed','สุ่มบน–ล่างสมมาตร'],
+              ['top','ด้านบน'],
+              ['bottom','ด้านล่าง']
+            ])}
+          </div>
 
-              <label>${esc(k)}</label>
+          ${selectField('font','ฟอนต์ภาษาอังกฤษ',[
+            ['normal','ปกติ'],
+            ['sansbold','𝗦𝗮𝗻𝘀 𝗕𝗼𝗹𝗱'],
+            ['bold','𝐁𝐨𝐥𝐝'],
+            ['italic','𝐼𝑡𝑎𝑙𝑖𝑐'],
+            ['script','𝒮𝒸𝓇𝒾𝓅𝓉'],
+            ['double','𝔻𝕠𝕦𝕓𝕝𝕖'],
+            ['mono','𝙼𝚘𝚗𝚘'],
+            ['circled','Ⓒⓘⓡⓒⓛⓔ'],
+            ['fullwidth','Ｆｕｌｌｗｉｄｔｈ']
+          ])}
 
-              <div class="symbols">
+          <div class="grid2">
+            ${selectField('wrap','ซิมโบลหัวข้อ',[
+              ['none','ไม่ใส่เพิ่ม'],
+              ['heart','♡ ข้อความ ♡'],
+              ['ribbon','୨୧ ข้อความ ୨୧'],
+              ['star','✧ ข้อความ ✧'],
+              ['bracket','꒰ ข้อความ ꒱']
+            ])}
 
-                ${v.split(/\s+/)
-                  .filter(Boolean)
-                  .map(s=>btn(
-                    esc(s),
-                    'insertSymbol',
-                    '',
-                    attr('id',s)
-                  )).join('')}
+            ${selectField('align','จัดข้อความ',[
+              ['left','ชิดซ้าย'],
+              ['center','กึ่งกลาง'],
+              ['right','ชิดขวา']
+            ])}
+          </div>
 
-              </div>
+          <label>
+            <input type="checkbox" data-key="columns"
+              ${design.columns?'checked':''}>
+            จัดคอลัมน์ให้สมมาตรอัตโนมัติ
+          </label>
 
+          <div class="grid2">
+            ${selectField('delimiter','เครื่องหมายคั่น',['┈',':','|','·'])}
+            ${selectField('divider','เส้นคั่น',['─','━','┈','┄','═','♡','✧'])}
+          </div>
+
+          <label>ความยาวเส้นคั่น</label>
+          <input type="number" min="5" max="40"
+            data-key="dividerWidth" value="${design.dividerWidth}">
+
+          ${rangeField('letter','ระยะห่างตัวอักษร',4)}
+          ${rangeField('line','บรรทัดว่างเพิ่มเติม',2)}
+
+          <div class="toolbar">
+            ${btn('คืนการตกแต่งเป็นปกติ','resetStyle')}
+          </div>
+
+        </details>
+
+        <details>
+
+          <summary>คลังซิมโบลทั้งหมด</summary>
+
+          ${Object.entries(symbols).map(([name,value])=>`
+            <label>${esc(name)}</label>
+
+            <div class="symbols">
+              ${String(value).split(/\s+/).filter(Boolean)
+                .map(s=>btn(esc(s),'symbol',s)).join('')}
             </div>
-
           `).join('')}
 
-        </section>
+        </details>
 
       </div>
 
@@ -2566,690 +2140,513 @@ function renderEditor(){
 
         <section class="panel">
 
-          <div class="row between">
-
-            <h3>ตัวอย่างจริง</h3>
-
-            <span class="tag">LIVE PREVIEW</span>
-
+          <div class="step">
+            <span class="step-number">03</span>
+            <h3>ตัวอย่างพร้อมคัดลอก</h3>
           </div>
 
-          <div class="preview mt-3">
-
-            <img
-              id="previewImage"
-              class="preview-image"
-              hidden
-              alt="รูปประกอบฟอร์ม"
-            >
-
-            <pre class="output" id="output"></pre>
-
+          <div class="preview-box">
+            <img id="previewImage" alt="รูปประกอบฟอร์ม" hidden>
+            <pre id="output"></pre>
           </div>
 
-          <div
-            class="status"
-            id="outputStatus"
-          ></div>
+          <p id="outputStatus" class="muted"></p>
+
+          ${btn(icon('copy')+' คัดลอกข้อความทั้งหมด','copyOutput','','primary')}
 
           <div class="toolbar">
-
-            ${btn(
-              icon('copy')+' คัดลอกข้อความ',
-              'copyOutput',
-              'primary'
-            )}
-
-            ${btn(
-              icon('download')+' TXT',
-              'exportTxt'
-            )}
-
-            ${btn(
-              icon('download')+' PNG',
-              'exportPng'
-            )}
+            ${btn(icon('download')+' TXT','exportTxt')}
+            ${btn(icon('download')+' PNG','exportPng')}
 
             ${design.imageData||design.imageId
-              ?btn(
-                'ลบรูป',
-                'removeImage',
-                'danger'
-              )
+              ?btn('ลบรูป','removeImage','','danger')
               :''
             }
-
           </div>
 
-          <div id="saveStatus" class="status">
-            บันทึกอัตโนมัติบนเครื่อง
-          </div>
+          <p id="saveStatus" class="muted">
+            บันทึกแบบร่างอัตโนมัติ
+          </p>
 
         </section>
 
         <section class="panel">
 
-          <h3>บันทึกและแชร์</h3>
+          <h3>บันทึกและแบ่งปัน</h3>
 
           <p class="muted">
-
-            ${user
-              ?'บันทึกฟอร์มส่วนตัว หรือเผยแพร่ให้สมาชิกคนอื่นนำไปใช้ต่อ'
-              :'เข้าสู่ระบบเพื่อบันทึกบน Google Sheets หรือเผยแพร่ฟอร์ม'
-            }
-
+            ไม่ต้องเข้าสู่ระบบเพื่อสร้างหรือคัดลอก
+            เข้าสู่ระบบเฉพาะเมื่อต้องการบันทึกบนบัญชี
           </p>
 
           <div class="toolbar">
-
-            ${btn(
-              'บันทึกส่วนตัว',
-              'savePrivate',
-              'primary'
-            )}
-
-            ${btn(
-              'เผยแพร่ Community',
-              'publish'
-            )}
+            ${btn('บันทึกส่วนตัว','savePrivate','','primary')}
+            ${btn('เผยแพร่ Community','publish')}
 
             ${user?.admin
-              ?btn(
-                'บันทึกเป็นฟอร์มแนะนำ',
-                'saveTemplate'
-              )
+              ?btn('บันทึกเป็นต้นแบบ','saveTemplate')
               :''
             }
-
           </div>
-
-          ${design.id
-            ?'<div class="status">กำลังแก้ไขฟอร์มที่บันทึกไว้</div>'
-            :''
-          }
 
         </section>
 
       </div>
 
     </div>
-
   `;
 
   updatePreview();
-  bindDrag();
 }
 
-// ==================================================
-// REAL-TIME PREVIEW
-// ==================================================
-
 function updatePreview(){
-  try{
-    output=makeOutput(design);
-
-  }catch(e){
-
-    output='';
-
-    if($('output')){
-      $('output').textContent=e.message;
-    }
-
-    if($('outputStatus')){
-      $('outputStatus').textContent=
-        'กรุณาลดความยาวข้อความ';
-    }
-
-    return;
-  }
-
   if(!$('output'))return;
 
-  $('output').textContent=output;
+  try{
+    const r=makeOutput();
 
-  $('outputStatus').textContent=
-    graphemes(output).length+
-    ' ตัวอักษร · '+
-    output.split('\n').length+
-    ' บรรทัด';
+    output=r.text;
+
+    $('output').textContent=output;
+
+    $('outputStatus').textContent=
+      'จุดบน '+r.top+
+      ' · จุดล่าง '+r.bottom+
+      ' · '+graphemes(output).length+' ตัวอักษร';
+
+  }catch(e){
+    output='';
+    $('output').textContent=e.message;
+  }
+
+  for(const k of ['density','letter','line']){
+    if($('v-'+k)){
+      $('v-'+k).textContent=design[k]+(k==='density'?'%':'');
+    }
+  }
 
   const img=$('previewImage');
 
   if(design.imageData){
-
-    if(img.src!==design.imageData){
-      img.src=design.imageData;
-    }
-
+    img.src=design.imageData;
     img.hidden=false;
-
   }else if(design.imageId){
-
     const id=design.imageId;
 
     imageURL(id).then(url=>{
-
-      if(
-        img.isConnected&&
-        design.imageId===id&&
-        !design.imageData
-      ){
+      if(img.isConnected&&design.imageId===id&&!design.imageData){
         img.src=url;
         img.hidden=false;
       }
-
-    }).catch(()=>{
-      img.hidden=true;
-    });
-
+    }).catch(()=>{img.hidden=true});
   }else{
-
     img.hidden=true;
     img.removeAttribute('src');
   }
-
-  for(const k of [
-    'density','letter','line'
-  ]){
-    if($('v-'+k)){
-      $('v-'+k).textContent=
-        design[k]+(k==='density'?'%':'');
-    }
-  }
-
-  for(const k of ['undo','redo']){
-
-    const b=document.querySelector(
-      `[data-action="${k}"]`
-    );
-
-    if(b){
-      b.disabled=!(
-        k==='undo'?undo:redo
-      ).length;
-    }
-  }
 }
 
-// ==================================================
-// BLOCK EDITOR
-// ==================================================
+function insertSymbol(s){
+  const i=Math.min(selected,design.blocks.length-1);
 
-function insert(s){
+  const el=document.querySelector(`textarea[data-text="${i}"]`);
 
-  const i=Math.min(
-    selected,
-    design.blocks.length-1
-  );
-
-  const el=document.querySelector(
-    `textarea[data-text="${i}"]`
-  );
-
-  const a=selection?.i===i
-    ?selection.a
+  const a=cursor?.i===i
+    ?cursor.a
     :el?.selectionStart??design.blocks[i].length;
 
-  const b=selection?.i===i
-    ?selection.b
+  const b=cursor?.i===i
+    ?cursor.b
     :el?.selectionEnd??a;
 
   change(d=>{
-
     d.blocks[i]=(
-      d.blocks[i].slice(0,a)+
-      s+
-      d.blocks[i].slice(b)
+      d.blocks[i].slice(0,a)+s+d.blocks[i].slice(b)
     ).slice(0,16000);
-
   });
 
   if(el){
-
     el.value=design.blocks[i];
-
     el.focus();
-
-    el.setSelectionRange(
-      a+s.length,
-      a+s.length
-    );
+    el.setSelectionRange(a+s.length,a+s.length);
   }
 
-  selection={
-    i,
-    a:a+s.length,
-    b:a+s.length
-  };
+  cursor={i,a:a+s.length,b:a+s.length};
 }
 
 function moveBlock(i,j){
-
-  if(
-    i===j||
-    i<0||j<0||
-    i>=design.blocks.length||
-    j>=design.blocks.length
-  ){
-    return;
-  }
+  if(j<0||j>=design.blocks.length)return;
 
   change(d=>{
-
     const b=d.blocks.splice(i,1)[0];
-
     d.blocks.splice(j,0,b);
-
     selected=j;
-    selection=null;
-
+    cursor=null;
   },true);
 }
 
-function bindDrag(){
-
-  document
-    .querySelectorAll('[data-drag]')
-    .forEach(el=>{
-
-      el.onpointerdown=e=>{
-
-        dragIndex=+el.dataset.drag;
-
-        el.setPointerCapture(e.pointerId);
-
-        el.style.opacity='.4';
-      };
-
-      el.onpointerup=e=>{
-
-        const dest=document
-          .elementFromPoint(
-            e.clientX,e.clientY
-          )
-          ?.closest('[data-block]');
-
-        el.style.opacity='';
-
-        if(dest&&dragIndex!==null){
-          moveBlock(
-            dragIndex,
-            +dest.dataset.block
-          );
-        }
-
-        dragIndex=null;
-      };
-
-      el.onpointercancel=()=>{
-        el.style.opacity='';
-        dragIndex=null;
-      };
-
-    });
-}
-
-// ==================================================
-// LOCAL HISTORY & CLIPBOARD
-// ==================================================
-
-function record(title=design.title){
-
-  const list=read('history',[]);
-
-  const d=copyDesign();
-
-  d.imageData='';
-
-  if(!user){
-    d.imageId='';
-  }
-
-  list.unshift({
-    title,
-    time:Date.now(),
-    design:d
-  });
-
-  write('history',list.slice(0,25));
-}
+// =====================================================
+// COPY & EXPORT
+// =====================================================
 
 async function clipboard(s){
-
   if(navigator.clipboard?.writeText){
-
     try{
       await navigator.clipboard.writeText(s);
       return;
     }catch{}
   }
 
-  const t=document.createElement('textarea');
+  const el=document.createElement('textarea');
 
-  t.value=s;
-  t.style.position='fixed';
-  t.style.opacity='0';
+  el.value=s;
+  el.style.position='fixed';
+  el.style.opacity='0';
 
-  document.body.append(t);
+  document.body.append(el);
 
-  t.select();
-  t.setSelectionRange(0,s.length);
+  el.select();
+  el.setSelectionRange(0,s.length);
 
   const ok=document.execCommand('copy');
 
-  t.remove();
+  el.remove();
 
-  if(!ok){
-    throw Error('คัดลอกไม่ได้ กรุณาเลือกข้อความด้วยตัวเอง');
-  }
+  if(!ok)throw Error('คัดลอกไม่ได้');
+}
+
+function remember(d=design){
+  const list=read('history',[]);
+  const data=clone(d);
+
+  data.imageData='';
+
+  list.unshift({
+    title:data.title,
+    time:Date.now(),
+    design:data
+  });
+
+  write('history',list.slice(0,25));
 }
 
 function download(blob,name){
-
   const url=URL.createObjectURL(blob);
-
   const a=document.createElement('a');
 
   a.href=url;
   a.download=name;
 
   document.body.append(a);
-
   a.click();
   a.remove();
 
-  setTimeout(()=>{
-    URL.revokeObjectURL(url);
-  },60000);
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 
-function fileName(ext){
-
-  return (
-    design.title||'snisindy-form'
-  )
+function filename(ext){
+  return (design.title||'snisindy-form')
     .replace(/[\\/:*?"<>|]/g,'_')
     .slice(0,70)+'.'+ext;
 }
 
-// ==================================================
-// IMAGE UPLOAD
-// ==================================================
+function loadImage(url){
+  return new Promise((resolve,reject)=>{
+    const im=new Image();
+
+    im.onload=()=>resolve(im);
+    im.onerror=()=>reject(Error('เปิดรูปไม่ได้'));
+
+    im.src=url;
+  });
+}
 
 async function fileData(file){
+  if(!file)return '';
 
-  if(!file){
-    throw Error('กรุณาเลือกรูป');
-  }
-
-  if(
-    !/^image\/(png|jpeg|webp|gif)$/
-      .test(file.type)
-  ){
-    throw Error('รองรับ PNG JPEG WebP GIF เท่านั้น');
+  if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type)){
+    throw Error('รองรับ PNG JPEG WebP และ GIF');
   }
 
   if(file.size>12000000){
     throw Error('รูปต้นฉบับต้องไม่เกิน 12 MB');
   }
 
-  const data=await new Promise(
-    (resolve,reject)=>{
+  const data=await new Promise((resolve,reject)=>{
+    const r=new FileReader();
 
-      const r=new FileReader();
+    r.onload=()=>resolve(r.result);
+    r.onerror=()=>reject(Error('อ่านรูปไม่ได้'));
 
-      r.onload=()=>resolve(r.result);
+    r.readAsDataURL(file);
+  });
 
-      r.onerror=()=>reject(
-        Error('อ่านรูปไม่ได้')
-      );
-
-      r.readAsDataURL(file);
-    }
-  );
-
-  if(file.size<=1400000){
-    return data;
-  }
+  if(file.size<=1400000)return data;
 
   if(file.type==='image/gif'){
     throw Error('GIF ต้องไม่เกิน 1.4 MB');
   }
 
   const im=await loadImage(data);
-
   const c=document.createElement('canvas');
 
-  const ratio=Math.min(
-    1,
-    1200/Math.max(im.width,im.height)
+  const scale=Math.min(
+    1,1200/Math.max(im.width,im.height)
   );
 
-  c.width=Math.max(
-    1,Math.round(im.width*ratio)
-  );
+  c.width=Math.max(1,Math.round(im.width*scale));
+  c.height=Math.max(1,Math.round(im.height*scale));
 
-  c.height=Math.max(
-    1,Math.round(im.height*ratio)
-  );
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
 
-  const ctx=c.getContext('2d');
-
-  ctx.drawImage(
-    im,0,0,c.width,c.height
-  );
-
-  let out=c.toDataURL('image/webp',.78);
+  const out=c.toDataURL('image/webp',.75);
 
   if(out.length>1850000){
-
-    ctx.globalCompositeOperation='destination-over';
-    ctx.fillStyle='#ffffff';
-    ctx.fillRect(0,0,c.width,c.height);
-
-    out=c.toDataURL('image/jpeg',.7);
-  }
-
-  if(out.length>1850000){
-    throw Error('รูปยังใหญ่เกินไป กรุณาเลือกไฟล์ขนาดเล็กลง');
+    throw Error('รูปยังใหญ่เกินไป');
   }
 
   return out;
 }
 
-function loadImage(url){
-
-  return new Promise((res,rej)=>{
-
-    const i=new Image();
-
-    i.onload=()=>res(i);
-
-    i.onerror=()=>rej(
-      Error('เปิดรูปไม่ได้')
-    );
-
-    i.src=url;
-  });
-}
-
 async function uploadData(data){
+  const m=/^data:(image\/(?:png|jpeg|webp|gif));base64,(.+)$/.exec(data);
 
-  const m=
-    /^data:(image\/(?:png|jpeg|webp|gif));base64,(.+)$/
-      .exec(data);
+  if(!m)throw Error('ข้อมูลรูปไม่ถูกต้อง');
 
-  if(!m){
-    throw Error('รูปไม่ถูกต้อง');
-  }
-
-  const result=await api('upload',{
+  const r=await api('upload',{
     mime:m[1],
     base64:m[2]
   });
 
-  return result.id;
+  return r.id;
 }
 
-// ==================================================
-// PNG EXPORT
-// ==================================================
-
-async function png(){
-
+async function exportPng(){
   await document.fonts?.ready;
 
-  output=makeOutput(design);
+  const lines=makeOutput().text.split('\n');
 
-  const lines=output.split('\n');
-
-  const w=Math.max(
-    160,
-    ...lines.map(width)
-  );
-
-  const padding=28;
-  const lineHeight=29;
+  const w=Math.max(200,...lines.map(width));
 
   let im=null;
 
   if(design.imageData||design.imageId){
-
     im=await loadImage(
-      design.imageData||
-      await imageURL(design.imageId)
+      design.imageData||await imageURL(design.imageId)
     );
   }
 
-  const iw=im
-    ?Math.min(
-      Math.max(w,320),
-      im.width
-    )
-    :0;
+  const iw=im?Math.min(Math.max(w,320),im.width):0;
+  const ih=im?iw*im.height/im.width:0;
 
-  const ih=im
-    ?iw*im.height/im.width
-    :0;
+  const logicalW=Math.ceil(Math.max(w,iw)+56);
+  const logicalH=Math.ceil(lines.length*30+56+ih+(ih?15:0));
 
-  const logicalW=Math.ceil(
-    Math.max(w,iw)+padding*2
+  const scale=Math.min(
+    2,4096/logicalW,4096/logicalH
   );
 
-  const logicalH=Math.ceil(
-    padding*2+
-    lines.length*lineHeight+
-    ih+
-    (ih?15:0)
-  );
-
-  const ratio=Math.min(
-    2,
-    4096/logicalW,
-    4096/logicalH
-  );
-
-  if(ratio<.4){
-    throw Error('ข้อความยาวเกินไปสำหรับ PNG กรุณาแบ่งฟอร์ม');
-  }
+  if(scale<.4)throw Error('ข้อความยาวเกินไปสำหรับ PNG');
 
   const c=document.createElement('canvas');
 
-  c.width=Math.ceil(logicalW*ratio);
-  c.height=Math.ceil(logicalH*ratio);
+  c.width=Math.ceil(logicalW*scale);
+  c.height=Math.ceil(logicalH*scale);
 
-  const ctx=c.getContext('2d');
+  const g=c.getContext('2d');
 
-  ctx.scale(ratio,ratio);
-
-  ctx.fillStyle='#fffafc';
-  ctx.fillRect(0,0,logicalW,logicalH);
+  g.scale(scale,scale);
+  g.fillStyle='#fff9fc';
+  g.fillRect(0,0,logicalW,logicalH);
 
   if(im){
-
-    ctx.drawImage(
-      im,
-      (logicalW-iw)/2,
-      padding,
-      iw,ih
-    );
+    g.drawImage(im,(logicalW-iw)/2,28,iw,ih);
   }
 
-  ctx.font=PREVIEW_FONT;
-  ctx.fillStyle='#503c48';
-  ctx.textBaseline='top';
+  g.font=FONT;
+  g.fillStyle='#523945';
+  g.textBaseline='top';
 
-  const y=padding+ih+(ih?15:0);
-
-  lines.forEach((l,i)=>{
-
-    ctx.fillText(
-      l,
-      padding,
-      y+i*lineHeight
-    );
-
+  lines.forEach((s,i)=>{
+    g.fillText(s,28,28+ih+(ih?15:0)+i*30);
   });
 
-  const blob=await new Promise(r=>{
-    c.toBlob(r,'image/png');
-  });
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
 
-  if(!blob){
-    throw Error('สร้าง PNG ไม่สำเร็จ');
-  }
+  if(!blob)throw Error('สร้าง PNG ไม่สำเร็จ');
 
-  download(blob,fileName('png'));
+  download(blob,filename('png'));
 }
 
-// ==================================================
-// OPEN & SAVE FORM
-// ==================================================
+// =====================================================
+// AUTOMATIC LEARNING
+// =====================================================
+
+function localProfile(d){
+  const raw=Array.isArray(d.blocks)?d.blocks.join('\n'):'';
+
+  const lines=raw.split('\n').length;
+
+  return {
+    style:MARKS[d.style]?d.style:'plain',
+    position:['mixed','top','bottom'].includes(d.position)?d.position:'mixed',
+    density:Math.round(clamp(d.density,0,100)/10)*10,
+    font:['normal','sansbold','bold','mono'].includes(d.font)?d.font:'normal',
+    wrap:PAIRS[d.wrap]?d.wrap:'none',
+    align:['left','center','right'].includes(d.align)?d.align:'left',
+    columns:!!d.columns,
+    delimiter:['┈',':','|','·'].includes(d.delimiter)?d.delimiter:'┈',
+    divider:['─','━','┈','┄','═'].includes(d.divider)?d.divider:'┈',
+    dividerWidth:Math.round(clamp(d.dividerWidth,5,40)),
+    letter:Math.round(clamp(d.letter,0,4)),
+    line:Math.round(clamp(d.line,0,2)),
+    blocks:Math.min(3,d.blocks?.length||1),
+    lines:lines<=3?1:lines<=7?2:3,
+    category:CATS.includes(d.category)?d.category:'ทั่วไป',
+    symbol:SAFE_SYMBOLS.find(s=>raw.includes(s))||'♡'
+  };
+}
+
+function formProfile(f){
+  const text=String(f.text||'');
+
+  const top=(text.match(/[\u0741\u0307\u030a]/gu)||[]).length;
+  const bottom=(text.match(/[\u0742\u0323\u0325\u032b]/gu)||[]).length;
+
+  const base=Array.from(text).filter(c=>
+    /^[ก-ฮA-Za-z]$/u.test(c.normalize('NFKC'))
+  ).length;
+
+  return localProfile({
+    ...fresh(),
+    blocks:[text],
+    category:f.category,
+    density:Math.min(
+      100,
+      Math.round(100*(top+bottom)/Math.max(1,base))
+    ),
+    position:top&&bottom?'mixed':top?'top':bottom?'bottom':'mixed',
+    font:/[\u{1d5d4}-\u{1d607}]/u.test(text)?'sansbold':'normal',
+    delimiter:text.includes('┈')?'┈':':'
+  });
+}
+
+async function getTicket(){
+  if(!online||optOut)return '';
+
+  if(ticket&&Date.now()<ticketExpiry){
+    return ticket;
+  }
+
+  if(ticketRequest)return ticketRequest;
+
+  ticketRequest=api('learnTicket',{token:''})
+    .then(r=>{
+      ticket=r.ticket;
+      ticketExpiry=r.expires;
+      return ticket;
+    })
+    .catch(()=>'')
+    .finally(()=>{ticketRequest=null});
+
+  return ticketRequest;
+}
+
+function learnEvent(event,p=localProfile(design)){
+  if(optOut||!learningEnabled)return;
+
+  const list=read('learnLocal',[]);
+  const key=JSON.stringify(p);
+
+  let r=list.find(x=>x.key===key);
+
+  if(!r){
+    r={key,profile:p,score:0};
+    list.push(r);
+  }
+
+  r.score=Math.min(
+    100,
+    r.score+({use:1,copy:3,export:2,favorite:4}[event]||1)
+  );
+
+  write('learnLocal',list.sort((a,b)=>b.score-a.score).slice(0,25));
+
+  if(!online)return;
+
+  (async()=>{
+    const t=await getTicket();
+
+    if(t&&!optOut){
+      await api('learnRecord',{
+        token:'',
+        ticket:t,
+        event,
+        profile:p
+      });
+    }
+  })().catch(()=>{});
+}
+
+function usePreference(){
+  const list=read('learnLocal',[]);
+
+  if(!list.length){
+    toast('ลองสร้างและคัดลอกฟอร์มก่อน');
+    return;
+  }
+
+  const p=list[0].profile;
+
+  change(d=>{
+    for(const k of [
+      'style','position','density','font','wrap',
+      'align','columns','delimiter','divider',
+      'dividerWidth','letter','line'
+    ]){
+      d[k]=p[k];
+    }
+  },true);
+
+  toast('ใช้สไตล์ที่คุณใช้บ่อยแล้ว');
+}
+
+// =====================================================
+// FORM MANAGEMENT
+// =====================================================
 
 async function useForm(id){
+  let f=findForm(id);
 
-  let f=mine.find(x=>x.id===id)||
-    forms.find(x=>x.id===id)||
-    adminData?.forms.find(x=>x.id===id);
-
-  if(online){
+  if(online&&!id.startsWith('offline-')){
     f=await api('getForm',{id});
   }
 
-  if(!f){
-    throw Error('ไม่พบฟอร์ม');
-  }
+  if(!f)throw Error('ไม่พบฟอร์ม');
 
-  const isOwner=!!user&&(
+  const owner=!!user&&(
     mine.some(x=>x.id===id)||
-    page==='admin'&&user.admin
+    (page==='admin'&&user.admin)
   );
 
   const next=normalize(
     f.design||{
       ...fresh(),
       blocks:[f.text],
-      title:f.title,
-      category:f.category
+      density:0,
+      font:'normal',
+      wrap:'none',
+      columns:false
     }
   );
 
   next.title=f.title;
   next.category=f.category;
-  next.id=isOwner?f.id:'';
+  next.id=owner?id:'';
+  next.visibility=owner?f.visibility:'private';
+  next.featured=owner&&!!f.featured;
+  next.imageId=owner?f.imageId||'':'';
 
-  next.visibility=isOwner
-    ?f.visibility
-    :'private';
-
-  next.featured=isOwner&&!!f.featured;
-
-  next.imageId=isOwner
-    ?f.imageId||''
-    :'';
-
-  next.imageData=!isOwner&&f.imageId
+  next.imageData=!owner&&f.imageId
     ?await imageURL(f.imageId)
     :'';
 
@@ -3257,498 +2654,154 @@ async function useForm(id){
 
   design=next;
   selected=0;
-  selection=null;
+  cursor=null;
 
   go('edit');
 
   saveLocal();
-  record();
-
-  learnEvent('use');
+  learnEvent('use',formProfile(f));
 }
 
 async function saveForm(visibility){
-
   if(!user){
-
     dialog(`
-      <h2>เข้าสู่ระบบก่อน</h2>
-
-      <p>
-        ฟอร์มของคุณจะถูกเก็บบนเครื่องไว้
-        ระหว่างเข้าสู่ระบบ
-      </p>
-
-      ${btn(
-        'เข้าสู่ระบบ Google',
-        'login',
-        'primary'
-      )}
-
-      ${btn('ยกเลิก','close')}
+      <h2>เข้าสู่ระบบก่อนบันทึก</h2>
+      <p>แบบร่างของคุณยังถูกเก็บบนอุปกรณ์</p>
+      ${btn('เข้าสู่ระบบ Google','login','','primary')}
+      ${btn('ปิด','close')}
     `);
 
     return;
   }
 
-  if(!online){
-    throw Error('กรุณาเชื่อมต่อฐานข้อมูลก่อน');
-  }
-
-  if(
-    visibility==='public'||
-    visibility==='template'
-  ){
-    if(!confirm(
-      'เผยแพร่ข้อความและรูปประกอบให้ทุกคนเห็นและนำไปใช้ต่อได้ใช่หรือไม่?'
-    )){
+  if(visibility!=='private'){
+    if(!confirm('เผยแพร่ข้อความและรูปให้ทุกคนเห็นใช่หรือไม่?')){
       return;
     }
   }
 
-  const text=makeOutput(design);
+  const text=makeOutput().text;
 
-  if(!text.trim()){
-    throw Error('กรุณากรอกข้อความ');
+  if(!design.title.trim()||!text.trim()){
+    throw Error('กรุณากรอกชื่อและข้อความ');
   }
 
   if(text.length>16000){
-    throw Error('ผลลัพธ์ยาวเกิน 16,000 ตัวอักษร');
-  }
-
-  if(!design.title.trim()){
-    throw Error('กรุณาระบุชื่อฟอร์ม');
+    throw Error('ผลลัพธ์ยาวเกินกำหนด');
   }
 
   if(design.imageData){
-
-    design.imageId=await uploadData(
-      design.imageData
-    );
-
+    design.imageId=await uploadData(design.imageData);
     design.imageData='';
   }
 
-  const d=copyDesign();
+  const data=clone();
 
-  d.imageData='';
+  data.imageData='';
 
   const f=await api('save',{
-
     id:design.id,
     title:design.title,
     category:design.category,
-
     text,
-    visibility,
-    design:d,
-
+    design:data,
     imageId:design.imageId,
-
-    featured:
-      visibility==='template'||
-      design.featured
+    visibility,
+    featured:visibility==='template'||design.featured
   });
 
   design.id=f.id;
   design.visibility=f.visibility;
   design.featured=f.featured;
 
-  await loadMine();
-
-  record();
-
+  remember();
   learnEvent('use');
-
   saveLocal();
+
+  await bootstrap();
+
   renderEditor();
 
-  await bootstrap();
-
-  toast(
-    visibility==='private'
-      ?'บันทึกฟอร์มส่วนตัวแล้ว'
-      :'เผยแพร่ฟอร์มแล้ว'
-  );
+  toast('บันทึกฟอร์มสำเร็จ');
 }
 
-// ==================================================
-// ADMIN DASHBOARD
-// ==================================================
-
-function renderAdmin(){
-
-  if(!user?.admin){
-
-    $('app').innerHTML=
-      '<div class="empty">ไม่มีสิทธิ์เข้าถึง</div>';
-
-    return;
-  }
-
-  if(!adminData){
-
-    $('app').innerHTML=
-      '<div class="empty">กำลังโหลดข้อมูล...</div>';
-
-    return;
-  }
-
-  const d=adminData;
-
-  $('app').innerHTML=`
-
-    <div class="section-head">
-
-      <h2>จัดการเว็บไซต์</h2>
-
-      ${btn('รีเฟรช','refreshAdmin')}
-
-    </div>
-
-    ${learningPanel()}
-
-    <div class="editor mt-3">
-
-      <div class="stack">
-
-        <section class="panel">
-
-          <h3>ตั้งค่าเว็บไซต์</h3>
-
-          <form id="settingsForm" class="stack">
-
-            ${[
-              ['name','ชื่อเว็บไซต์'],
-              ['description','คำอธิบาย'],
-              ['announcement','ประกาศ'],
-              ['logo','โลโก้'],
-              ['background','พื้นหลัง']
-            ].map(([k,t])=>`
-
-              <div>
-
-                <label for="setting-${k}">
-                  ${t}
-                </label>
-
-                <input
-                  id="setting-${k}"
-                  name="${k}"
-                  type="text"
-                  value="${esc(d.settings[k])}"
-                  ${['logo','background'].includes(k)
-                    ?'readonly':''
-                  }
-                >
-
-                ${['logo','background'].includes(k)?`
-
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp,image/gif"
-                    data-setting-upload="${k}"
-                    hidden
-                  >
-
-                  <div class="toolbar">
-
-                    ${btn(
-                      icon('image')+' อัปโหลดรูป',
-                      'settingImage',
-                      '',
-                      attr('id',k)
-                    )}
-
-                    ${btn(
-                      'ใช้ URL',
-                      'settingURL',
-                      '',
-                      attr('id',k)
-                    )}
-
-                    ${btn(
-                      'ลบรูป',
-                      'settingClear',
-                      '',
-                      attr('id',k)
-                    )}
-
-                  </div>
-
-                `:''}
-
-              </div>
-
-            `).join('')}
-
-            <button class="primary" type="submit">
-              บันทึกการตั้งค่า
-            </button>
-
-          </form>
-
-        </section>
-
-        <section class="panel">
-
-          <h3>หมวดหมู่</h3>
-
-          <form
-            id="categoryForm"
-            class="row mt-3"
-          >
-
-            <input
-              type="text"
-              name="name"
-              class="grow"
-              placeholder="ชื่อหมวดหมู่"
-              required
-              maxlength="60"
-            >
-
-            <button class="primary">
-              เพิ่ม
-            </button>
-
-          </form>
-
-          ${d.categories.map(c=>`
-
-            <div class="admin-line row between">
-
-              <span>${esc(c.name)}</span>
-
-              ${btn(
-                'ลบ',
-                'categoryDelete',
-                'danger',
-                attr('id',c.id)
-              )}
-
-            </div>
-
-          `).join('')}
-
-        </section>
-
-        <section class="panel">
-
-          <h3>คลังซิมโบล</h3>
-
-          <form id="symbolsForm">
-
-            <label>ชื่อหมวดซิมโบล</label>
-
-            <input
-              name="name"
-              type="text"
-              required
-              maxlength="60"
-            >
-
-            <label>
-              ซิมโบล (คั่นด้วยช่องว่าง)
-            </label>
-
-            <textarea
-              name="symbols"
-              required
-              maxlength="2000"
-            ></textarea>
-
-            <button class="primary mt-3">
-              บันทึก / เพิ่มหมวด
-            </button>
-
-          </form>
-
-          ${d.symbols.map(s=>`
-
-            <div class="admin-line">
-
-              <strong>${esc(s.name)}</strong>
-
-              <p>${esc(s.symbols)}</p>
-
-              <div class="row">
-
-                ${btn(
-                  'แก้ไข',
-                  'symbolEdit',
-                  '',
-                  attr('id',s.id)
-                )}
-
-                ${btn(
-                  'ลบ',
-                  'symbolsDelete',
-                  'danger',
-                  attr('id',s.id)
-                )}
-
-              </div>
-
-            </div>
-
-          `).join('')}
-
-        </section>
-
-      </div>
-
-      <div class="stack">
-
-        <section class="panel">
-
-          <h3>สมาชิก (${d.users.length})</h3>
-
-          ${d.users.map(u=>`
-
-            <div class="admin-line row between">
-
-              <div class="grow">
-
-                <strong>${esc(u.name)}</strong>
-
-                <div class="muted">
-
-                  ${esc(u.email)} ·
-
-                  ${u.admin
-                    ?'แอดมิน'
-                    :u.blocked
-                      ?'ถูกระงับ'
-                      :'สมาชิก'
-                  }
-
-                </div>
-
-              </div>
-
-              ${u.admin?'':btn(
-                u.blocked
-                  ?'ปลดระงับ'
-                  :'ระงับบัญชี',
-
-                'blockUser',
-                'danger',
-
-                attr('id',u.id)+
-                ' data-blocked="'+!u.blocked+'"'
-              )}
-
-            </div>
-
-          `).join('')||
-            '<p class="muted">ไม่มีสมาชิก</p>'
-          }
-
-        </section>
-
-        <section class="panel">
-
-          <div class="row between">
-
-            <h3>ฟอร์มทั้งหมด (${d.forms.length})</h3>
-
-            ${btn('สร้างฟอร์ม','new','primary')}
-
-          </div>
-
-          ${d.forms.map(f=>`
-
-            <div class="admin-line">
-
-              <strong>${esc(f.title)}</strong>
-
-              <div class="muted">
-
-                ${esc(f.author)} ·
-                ${esc(f.visibility)} ·
-                ${f.copies||0} คัดลอก
-
-              </div>
-
-              <div class="toolbar">
-
-                ${btn(
-                  'แก้ไข',
-                  'useForm',
-                  '',
-                  attr('id',f.id)
-                )}
-
-                ${btn(
-                  f.featured
-                    ?'ยกเลิกแนะนำ'
-                    :'ตั้งแนะนำ',
-
-                  'feature',
-                  '',
-                  attr('id',f.id)
-                )}
-
-                ${btn(
-                  'ลบ',
-                  'deleteForm',
-                  'danger',
-                  attr('id',f.id)
-                )}
-
-              </div>
-
-            </div>
-
-          `).join('')}
-
-        </section>
-
-      </div>
-
-    </div>
-
-  `;
-}
-
-async function refreshAdmin(){
-
-  adminData=await api('adminData');
-
-  learningAdmin=await api('learnAdmin');
-
-  await bootstrap();
-
-  if(page==='admin'){
-    renderAdmin();
+async function copyForm(id){
+  const f=findForm(id);
+
+  if(!f)throw Error('ไม่พบฟอร์ม');
+
+  await clipboard(f.text);
+
+  toast('คัดลอกข้อความแล้ว');
+
+  remember({
+    ...fresh(),
+    id:'',
+    title:f.title,
+    category:f.category,
+    density:0,
+    font:'normal',
+    columns:false,
+    blocks:[f.text]
+  });
+
+  if(['public','template'].includes(f.visibility)){
+    learnEvent('copy',formProfile(f));
+
+    if(online&&!optOut){
+      const t=await getTicket();
+
+      if(t){
+        try{
+          f.copies=await api('copy',{
+            token:'',
+            id,
+            ticket:t
+          });
+
+          if(page!=='edit'&&page!=='admin')render();
+        }catch{}
+      }
+    }
   }
 }
 
-// ==================================================
+async function favorite(id){
+  const enabled=!favorites.includes(id);
+
+  if(user){
+    await api('favorite',{id,enabled});
+  }
+
+  favorites=enabled
+    ?[...favorites,id]
+    :favorites.filter(x=>x!==id);
+
+  write('favorites',favorites);
+
+  const f=findForm(id);
+
+  if(enabled&&f&&['public','template'].includes(f.visibility)){
+    learnEvent('favorite',formProfile(f));
+  }
+
+  render();
+
+  toast(enabled?'เพิ่มรายการโปรดแล้ว':'นำออกจากรายการโปรดแล้ว');
+}
+
+// =====================================================
 // GOOGLE LOGIN
-// ==================================================
+// =====================================================
 
 async function startLogin(){
-
-  if(!configured()){
-    throw Error('กรุณาตั้งค่า GAS URL ก่อน');
-  }
-
   if(!crypto.subtle){
     throw Error('กรุณาเปิดเว็บไซต์ผ่าน HTTPS');
   }
 
-  const bytes=crypto.getRandomValues(
-    new Uint8Array(48)
-  );
-
-  const verifier=btoa(
-    String.fromCharCode(...bytes)
-  )
-    .replace(/\+/g,'-')
-    .replace(/\//g,'_')
-    .replace(/=+$/,'');
+  const verifier=btoa(String.fromCharCode(
+    ...crypto.getRandomValues(new Uint8Array(48))
+  )).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 
   const digest=await crypto.subtle.digest(
     'SHA-256',
@@ -3756,18 +2809,10 @@ async function startLogin(){
   );
 
   const challenge=btoa(
-    String.fromCharCode(
-      ...new Uint8Array(digest)
-    )
-  )
-    .replace(/\+/g,'-')
-    .replace(/\//g,'_')
-    .replace(/=+$/,'');
+    String.fromCharCode(...new Uint8Array(digest))
+  ).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 
-  const d=await api(
-    'beginLogin',
-    {challenge}
-  );
+  const d=await api('beginLogin',{challenge});
 
   sessionStorage.setItem(
     'sf:oauth',
@@ -3784,2014 +2829,1109 @@ async function startLogin(){
 }
 
 async function finishLogin(){
-
   const p=new URLSearchParams(location.search);
 
-  if(!p.has('code')&&!p.has('error')){
-    return;
-  }
+  if(!p.has('code')&&!p.has('error'))return;
 
   let saved;
 
   try{
-
-    saved=JSON.parse(
-      sessionStorage.getItem('sf:oauth')||'null'
-    );
-
+    saved=JSON.parse(sessionStorage.getItem('sf:oauth')||'null');
   }catch{}
 
   sessionStorage.removeItem('sf:oauth');
 
   history.replaceState(
-    null,
-    '',
-    location.pathname+location.hash
+    null,'',location.pathname+location.hash
   );
 
   if(
     !saved||
-    p.get('state')!==saved.state||
+    saved.state!==p.get('state')||
     p.has('error')
   ){
-    toast('ยกเลิกหรือหมดเวลาการเข้าสู่ระบบ');
+    toast('หมดเวลาหรือยกเลิกการเข้าสู่ระบบ');
     return;
   }
 
   try{
-
-    const d=await api('login',{
+    const r=await api('login',{
       code:p.get('code'),
       state:saved.state,
       verifier:saved.verifier
     });
 
-    token=d.token;
-    user=d.user;
+    token=r.token;
+    user=r.user;
 
     write('token',token);
 
-    page=[
-      'home','edit','library','user','community'
-    ].includes(saved.page)
-      ?saved.page
-      :'user';
+    page=['home','library','edit','community','user']
+      .includes(saved.page)?saved.page:'user';
 
     toast('เข้าสู่ระบบสำเร็จ');
 
   }catch(e){
-    error(e);
+    toast(e.message);
   }
 }
 
-// ==================================================
-// COPY & FAVORITE
-// ==================================================
+// =====================================================
+// ADMIN DASHBOARD
+// =====================================================
 
-function formById(id){
+async function refreshAdmin(){
+  if(!user?.admin)return;
 
-  return mine.find(x=>x.id===id)||
-    forms.find(x=>x.id===id)||
-    adminData?.forms.find(x=>x.id===id);
+  adminData=await api('adminData');
+
+  if(page==='admin')renderAdmin();
 }
 
-async function copyForm(id){
-
-  const f=formById(id);
-
-  if(!f){
-    throw Error('ไม่พบฟอร์ม');
-  }
-
-  await clipboard(f.text);
-
-  toast('คัดลอกแล้ว');
-
-  const h=read('history',[]);
-
-  h.unshift({
-    title:f.title,
-    time:Date.now(),
-    design:{
-      ...fresh(),
-      title:f.title,
-      category:f.category,
-      blocks:[f.text]
-    }
-  });
-
-  write('history',h.slice(0,25));
-
-  if(
-    ['public','template'].includes(f.visibility)
-  ){
-    learnEvent(
-      'copy',
-      profileOfForm(f)
-    );
-  }
-
-  if(
-    online&&
-    !learnOptOut&&
-    ['public','template'].includes(f.visibility)
-  ){
-    try{
-
-      const ticket=await readyTicket();
-
-      if(!ticket)return;
-
-      f.copies=await api('copy',{
-        id,
-        token:'',
-        ticket
-      });
-
-      if(page!=='edit'&&page!=='admin'){
-        render();
-      }
-
-    }catch{
-      toast('คัดลอกแล้ว แต่บันทึกยอดไม่ได้');
-    }
-  }
-}
-
-async function toggleFavorite(id){
-
-  const enabled=!favorites.includes(id);
-
-  if(user){
-
-    await api('favorite',{
-      id,
-      enabled
-    });
-  }
-
-  favorites=enabled
-    ?[...favorites,id]
-    :favorites.filter(x=>x!==id);
-
-  write('favorites',favorites);
-
-  if(enabled){
-
-    const f=formById(id);
-
-    if(
-      f&&
-      ['public','template'].includes(f.visibility)
-    ){
-      learnEvent(
-        'favorite',
-        profileOfForm(f)
-      );
-    }
-  }
-
-  render();
-
-  toast(
-    enabled
-      ?'เพิ่มรายการโปรดแล้ว'
-      :'นำออกจากรายการโปรดแล้ว'
-  );
-}
-
-// ==================================================
-// SELF-LEARNING FRONTEND
-// ==================================================
-
-let learningEnabled=true;
-let learnTicket='';
-let learnTicketExpiry=0;
-let ticketPromise=null;
-let ticketReady=0;
-
-let learnOptOut=read(
-  'learnOptOut',
-  false
-);
-
-let learningAdmin=null;
-
-const L_SYMBOLS=[
-  '♡','♥','୨୧','౨ৎ','𐙚','⊹',
-  '✦','✧','⋆','☆','𓂃','𓈒',
-  '❀','✿'
-];
-
-const L_SAFE={
-  style:[
-    'plain','sweet','star','ribbon','minimal'
-  ],
-  position:['top','bottom','mixed'],
-  wrap:[
-    'none','heart','ribbon','bracket','star'
-  ],
-  align:['left','center','right'],
-  divider:[
-    '─','━','┄','┈','═','♡','✧'
-  ],
-  font:[
-    'normal','bold','italic','script',
-    'double','mono','circled','fullwidth'
-  ]
-};
-
-const lSafe=(k,v)=>
-  L_SAFE[k].includes(v)
-    ?v:L_SAFE[k][0];
-
-const lInt=(v,a,b)=>
-  Math.min(
-    b,
-    Math.max(
-      a,
-      Math.round(Number(v)||0)
-    )
-  );
-
-// ==================================================
-// PRIVACY-SAFE FEATURE EXTRACTION
-// ไม่ส่งข้อความจริง ชื่อ อีเมล หรือรหัสสมาชิก
-// ==================================================
-
-function localProfile(d){
-
-  const text=Array.isArray(d.blocks)
-    ?d.blocks.join('\n')
-    :'';
-
-  const n=text.split('\n').length;
-
-  return {
-
-    style:lSafe('style',d.style),
-
-    position:lSafe('position',d.position),
-
-    density:lInt(d.density,0,100),
-
-    wrap:lSafe('wrap',d.wrap),
-
-    align:lSafe('align',d.align),
-
-    columns:!!d.columns,
-
-    delimiter:
-      [':','|','/','·'].includes(d.delimiter)
-        ?d.delimiter
-        :':',
-
-    divider:lSafe('divider',d.divider),
-
-    dividerWidth:lInt(d.dividerWidth,8,30),
-
-    letter:lInt(d.letter,0,4),
-
-    line:lInt(d.line,0,2),
-
-    font:lSafe('font',d.font),
-
-    category:[
-      'ทั่วไป','ร้านค้า','ตัวแทน','ประกาศ','โปรไฟล์'
-    ].includes(d.category)
-      ?d.category
-      :'ทั่วไป',
-
-    blocks:Math.min(
-      3,d.blocks?.length||1
-    ),
-
-    lines:n<=3?1:n<=7?2:3,
-
-    symbol:L_SYMBOLS.find(
-      s=>text.includes(s)
-    )||'♡'
-  };
-}
-
-function profileOfForm(f){
-
-  if(f.design){
-    return localProfile(f.design);
-  }
-
-  const s=String(f.text||'');
-
-  const a=Array.from(s);
-
-  const top=(
-    s.match(/[\u0741\u0307\u030a\u05c1]/gu)||[]
-  ).length;
-
-  const bottom=(
-    s.match(/[\u0742\u0323\u0325\u05c5]/gu)||[]
-  ).length;
-
-  const base=a.filter(
-    c=>/^[ก-ฮA-Za-z0-9]$/u.test(c)
-  ).length;
-
-  const sy=L_SYMBOLS.find(
-    x=>s.includes(x)
-  )||'♡';
-
-  const dv=[
-    '─','━','┄','┈','═','♡','✧'
-  ].find(
-    x=>s.includes(x.repeat(3))
-  )||'─';
-
-  const match=s.match(
-    new RegExp(dv+'{3,}','u')
-  );
-
-  return localProfile({
-
-    ...fresh(),
-
-    blocks:[s],
-
-    category:f.category,
-
-    position:top&&bottom
-      ?'mixed'
-      :top?'top':bottom?'bottom':'mixed',
-
-    density:Math.min(
-      100,
-      Math.round(
-        100*(top+bottom)/
-        Math.max(1,base)
-      )
-    ),
-
-    wrap:sy==='♡'
-      ?'heart'
-      :sy==='୨୧'
-        ?'ribbon'
-        :sy==='✧'
-          ?'star'
-          :'none',
-
-    divider:dv,
-
-    dividerWidth:match
-      ?Math.min(30,match[0].length)
-      :18,
-
-    columns:s.split('\n')
-      .filter(l=>l.includes(':'))
-      .length>=2
-
-  });
-}
-
-// ==================================================
-// AUTOMATIC ANTI-SPAM TICKET
-// ==================================================
-
-async function getLearnTicket(){
-
-  if(learnOptOut||!online){
-    return '';
-  }
-
-  if(
-    learnTicket&&
-    Date.now()<learnTicketExpiry
-  ){
-    return learnTicket;
-  }
-
-  if(ticketPromise){
-    return ticketPromise;
-  }
-
-  ticketPromise=api(
-    'learnTicket',
-    {token:''}
-  )
-    .then(r=>{
-
-      learnTicket=r.ticket;
-      learnTicketExpiry=r.expires;
-
-      ticketReady=Date.now()+1600;
-
-      return learnTicket;
-    })
-    .catch(()=>'')
-    .finally(()=>{
-      ticketPromise=null;
-    });
-
-  return ticketPromise;
-}
-
-async function readyTicket(){
-
-  const t=await getLearnTicket();
-
-  if(!t||learnOptOut){
-    return '';
-  }
-
-  const delay=ticketReady-Date.now();
-
-  if(delay>0){
-
-    await new Promise(
-      r=>setTimeout(r,delay)
-    );
-  }
-
-  return learnOptOut?'':t;
-}
-
-// ==================================================
-// PERSONAL LEARNING
-// ==================================================
-
-function rememberLocal(p,event){
-
-  const history=read(
-    'learnLocal',
-    []
-  );
-
-  const key=JSON.stringify(p);
-
-  let r=history.find(
-    x=>x.key===key
-  );
-
-  if(!r){
-
-    r={
-      key,
-      profile:p,
-      score:0
-    };
-
-    history.push(r);
-  }
-
-  const weight={
-    use:1,
-    copy:3,
-    export:2,
-    favorite:4
-  };
-
-  r.score=Math.min(
-    100,
-    r.score+(weight[event]||1)
-  );
-
-  r.updated=Date.now();
-
-  write(
-    'learnLocal',
-
-    history.sort(
-      (a,b)=>
-        b.score-a.score||
-        b.updated-a.updated
-    ).slice(0,25)
-  );
-}
-
-// ==================================================
-// AUTOMATIC LEARNING EVENTS
-// ==================================================
-
-function learnEvent(
-  event,
-  p=localProfile(design)
-){
-
-  if(
-    learnOptOut||
-    !learningEnabled
-  ){
+function renderAdmin(){
+  if(!user?.admin){
+    $('app').innerHTML='<div class="empty">ไม่มีสิทธิ์เข้าถึง</div>';
     return;
   }
 
-  rememberLocal(p,event);
-
-  if(!online){
+  if(!adminData){
+    $('app').innerHTML='<div class="empty">กำลังโหลดข้อมูล</div>';
     return;
   }
 
-  (async()=>{
+  const d=adminData;
+  const c=d.learning;
 
-    const ticket=await readyTicket();
+  $('app').innerHTML=`
 
-    if(ticket){
+    <div class="heading">
+      <h2>Studio Dashboard</h2>
+      ${btn('รีเฟรช','refreshAdmin')}
+    </div>
 
-      await api('learnRecord',{
+    <div class="grid2">
+      <div class="panel">
+        <div class="muted">สมาชิก</div>
+        <h2>${d.users.length}</h2>
+      </div>
 
-        token:'',
-        ticket,
-        event,
-        profile:p
+      <div class="panel">
+        <div class="muted">ฟอร์มทั้งหมด</div>
+        <h2>${d.forms.length}</h2>
+      </div>
 
-      });
-    }
+      <div class="panel">
+        <div class="muted">รูปแบบที่เรียนรู้</div>
+        <h2>${d.patterns.length}</h2>
+      </div>
 
-  })().catch(()=>{});
+      <div class="panel">
+        <div class="muted">ฟอร์มสร้างอัตโนมัติ</div>
+        <h2>${d.queue.filter(x=>x.status==='published').length}</h2>
+      </div>
+    </div>
+
+    <div class="stack" style="margin-top:14px">
+
+      <section class="panel">
+
+        <div class="row between">
+          <h3>Self-Learning Engine</h3>
+          <span class="tag">10 MINUTES</span>
+        </div>
+
+        <form id="learnConfig">
+
+          <label>
+            <input name="enabled" type="checkbox"
+              ${c.enabled?'checked':''}>
+            เปิดการเรียนรู้
+          </label>
+
+          <label>
+            <input name="autoPublish" type="checkbox"
+              ${c.autoPublish?'checked':''}>
+            เผยแพร่ฟอร์มอัตโนมัติ
+          </label>
+
+          <div class="grid2">
+
+            <div>
+              <label>ฟอร์มสูงสุดต่อวัน</label>
+              <input type="number" name="perDay"
+                min="1" max="144" value="${Number(c.perDay)}">
+            </div>
+
+            <div>
+              <label>คะแนนคุณภาพขั้นต่ำ</label>
+              <input type="number" name="minQuality"
+                min="80" max="100" value="${Number(c.minQuality)}">
+            </div>
+
+          </div>
+
+          <label>จำนวนเหตุการณ์ขั้นต่ำสำหรับรูปแบบที่เรียนรู้</label>
+
+          <input type="number" name="minEvents"
+            min="12" max="1000" value="${Number(c.minEvents)}">
+
+          <p class="muted">
+            ระหว่างรอสถิติ ระบบจะสร้างจากแม่แบบเริ่มต้น
+          </p>
+
+          <button type="submit" class="primary">
+            บันทึกการตั้งค่า
+          </button>
+
+        </form>
+
+        <div class="notice">
+
+          ประมวลผลล่าสุด:
+          ${esc(c.lastRun||'ยังไม่ประมวลผล')}
+
+          <br>
+
+          ${esc(c.lastResult||'')}
+
+        </div>
+
+        <div class="toolbar">
+          ${btn('ประมวลผลตอนนี้','learnRun','','primary')}
+          ${btn('ล้างหน่วยความจำ','learnEraseAll','','danger')}
+        </div>
+
+      </section>
+
+      <section class="panel">
+
+        <h3>Anti-Spam Protection</h3>
+
+        ${d.spam.map(s=>`
+          <div class="admin-item">
+            <strong>${esc(s.kind)}</strong>
+            <div class="muted">
+              ผ่าน ${s.accepted}
+              · ปฏิเสธที่บันทึก ${s.rejected}
+            </div>
+          </div>
+        `).join('')||'<p class="muted">ยังไม่มีสถิติวันนี้</p>'}
+
+      </section>
+
+      <details>
+
+        <summary>ความนิยมแต่ละหมวดหมู่</summary>
+
+        ${Object.entries(d.popularity).map(([name,v])=>`
+          <div class="admin-item">
+            <strong>${esc(name)}</strong>
+            <div class="muted">
+              ${v.forms} ฟอร์ม · ${v.copies} คัดลอก · ${v.favorites} รายการโปรด
+            </div>
+          </div>
+        `).join('')}
+
+      </details>
+
+      <details>
+
+        <summary>รูปแบบที่ระบบเรียนรู้ (${d.patterns.length})</summary>
+
+        ${d.patterns.slice(0,adminCount).map(p=>`
+          <div class="admin-item">
+            <strong>
+              ${esc(p.profile.style)}
+              · ${esc(p.profile.symbol)}
+              · ${p.profile.density}%
+            </strong>
+
+            <div class="muted">
+              ใช้ ${p.use} · คัดลอก ${p.copy}
+              · ส่งออก ${p.export} · โปรด ${p.favorite}
+            </div>
+
+            ${btn('ลบรูปแบบ','learnErasePattern',p.id,'danger small')}
+          </div>
+        `).join('')}
+
+      </details>
+
+      <details open>
+
+        <summary>ฟอร์มรออนุมัติและสร้างอัตโนมัติ</summary>
+
+        ${d.queue.filter(c=>c.status!=='removed'&&c.form)
+          .sort((a,b)=>(b.status==='pending')-(a.status==='pending'))
+          .slice(0,adminCount)
+          .map(c=>`
+            <div class="admin-item">
+
+              <strong>${esc(c.form.title)}</strong>
+
+              <div class="muted">
+                ${c.status==='pending'?'รออนุมัติ':'เผยแพร่แล้ว'}
+                · คุณภาพ ${c.score}%
+              </div>
+
+              <div class="snippet">${esc(c.form.text)}</div>
+
+              <div class="row">
+                ${c.status==='pending'
+                  ?btn('อนุมัติ','learnApprove',c.id,'primary')
+                  :''
+                }
+
+                ${btn('ลบ','learnRemove',c.id,'danger')}
+              </div>
+
+            </div>
+          `).join('')||'<p class="muted">ยังไม่มีฟอร์มอัตโนมัติ</p>'}
+
+      </details>
+
+      <details>
+
+        <summary>จัดการสมาชิก (${d.users.length})</summary>
+
+        ${d.users.slice(0,adminCount).map(u=>`
+          <div class="admin-item row between">
+            <div class="grow">
+              <strong>${esc(u.name)}</strong>
+              <div class="muted">${esc(u.email)}</div>
+              <div class="muted">
+                ${u.admin?'แอดมิน':u.blocked?'ถูกระงับ':'สมาชิก'}
+              </div>
+            </div>
+
+            ${u.admin?'':btn(
+              u.blocked?'ปลดระงับ':'ระงับ',
+              'blockUser',
+              u.id,
+              'danger small'
+            )}
+          </div>
+        `).join('')}
+
+      </details>
+
+      <details>
+
+        <summary>จัดการฟอร์มทั้งหมด (${d.forms.length})</summary>
+
+        ${latest(d.forms).slice(0,adminCount).map(f=>`
+          <div class="admin-item">
+            <strong>${esc(f.title)}</strong>
+
+            <div class="muted">
+              ${esc(f.category)} · ${esc(f.visibility)}
+            </div>
+
+            <div class="toolbar">
+              ${btn('แก้ไข','useForm',f.id,'small')}
+              ${btn(f.featured?'ยกเลิกแนะนำ':'ตั้งแนะนำ','feature',f.id,'small')}
+              ${btn('ลบ','deleteForm',f.id,'danger small')}
+            </div>
+          </div>
+        `).join('')}
+
+      </details>
+
+      ${btn('แสดงรายการแอดมินเพิ่มเติม','adminMore')}
+
+      <details>
+
+        <summary>จัดการหมวดหมู่</summary>
+
+        <form id="categoryForm">
+          <label>ชื่อหมวดหมู่ใหม่</label>
+          <input type="text" name="name" maxlength="60" required>
+          <button class="primary" style="margin-top:9px">เพิ่มหมวดหมู่</button>
+        </form>
+
+        ${d.categories.map(c=>`
+          <div class="admin-item row between">
+            <span>${esc(c.name)}</span>
+            ${btn('ลบ','categoryDelete',c.id,'danger small')}
+          </div>
+        `).join('')}
+
+      </details>
+
+      <details>
+
+        <summary>จัดการคลังซิมโบล</summary>
+
+        <form id="symbolsForm">
+          <label>ชื่อหมวด</label>
+          <input type="text" name="name" maxlength="60" required>
+
+          <label>ซิมโบล คั่นด้วยช่องว่าง</label>
+          <textarea name="symbols" required maxlength="2000"></textarea>
+
+          <button class="primary" style="margin-top:9px">บันทึก</button>
+        </form>
+
+        ${d.symbols.map(s=>`
+          <div class="admin-item">
+
+            <strong>${esc(s.name)}</strong>
+            <p>${esc(s.symbols)}</p>
+
+            <div class="row">
+              ${btn('แก้ไข','symbolEdit',s.id,'small')}
+              ${btn('ลบ','symbolsDelete',s.id,'danger small')}
+            </div>
+
+          </div>
+        `).join('')}
+
+      </details>
+
+      <details>
+
+        <summary>ตั้งค่าเว็บไซต์</summary>
+
+        <form id="settingsForm">
+
+          ${[
+            ['name','ชื่อเว็บไซต์'],
+            ['description','คำอธิบาย'],
+            ['announcement','ประกาศ'],
+            ['logo','โลโก้'],
+            ['background','พื้นหลัง']
+          ].map(([k,label])=>`
+            <label>${label}</label>
+
+            <input type="text" name="${k}"
+              id="setting-${k}"
+              value="${esc(d.settings[k]||'')}">
+
+            ${['logo','background'].includes(k)?`
+              <input type="file"
+                data-setting-upload="${k}"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                hidden>
+
+              <div class="toolbar">
+                ${btn(icon('image')+' อัปโหลดรูป','settingImage',k)}
+                ${btn('ลบรูป','settingClear',k,'danger')}
+              </div>
+            `:''}
+          `).join('')}
+
+          <button type="submit" class="primary" style="margin-top:15px">
+            บันทึกเว็บไซต์
+          </button>
+
+        </form>
+
+      </details>
+
+    </div>
+  `;
 }
 
-function learnPreference(){
+// =====================================================
+// PRIVACY
+// =====================================================
 
-  const list=read(
-    'learnLocal',
-    []
-  );
-
-  if(!list.length){
-
-    toast(
-      'ยังไม่มีรูปแบบที่เรียนรู้ ลองสร้างหรือคัดลอกฟอร์มก่อน'
-    );
-
-    return;
-  }
-
-  const p=list[0].profile;
-
-  change(d=>{
-
-    for(const k of [
-
-      'style',
-      'position',
-      'density',
-      'wrap',
-      'align',
-      'columns',
-      'delimiter',
-      'divider',
-      'dividerWidth',
-      'letter',
-      'line',
-      'font'
-
-    ]){
-      d[k]=p[k];
-    }
-
-  },true);
-
-  toast('ใช้สไตล์ที่คุณใช้บ่อยแล้ว');
-}
-
-// ==================================================
-// PRIVACY SETTINGS
-// ไม่มี POPUP บังคับก่อนเข้าเว็บไซต์
-// ==================================================
-
-function learningPrivacy(){
-
+function privacyDialog(){
   dialog(`
 
     <h2>ความเป็นส่วนตัว</h2>
 
     <p>
-
-      เว็บเก็บสถิติรูปแบบการตกแต่งแบบรวมโดยอัตโนมัติ
-      เช่น ซิมโบล ความหนาแน่น
-      จำนวนบรรทัดเป็นช่วง และการคัดลอก
-      เพื่อปรับปรุงฟอร์ม
-
-      ไม่มีการส่งข้อความต้นฉบับ ชื่อ
-      อีเมล หรือรหัสบัญชีเข้าสู่ระบบเรียนรู้
-
+      ระบบใช้สถิติรวมของรูปแบบการตกแต่งเพื่อสร้างฟอร์มใหม่
+      เช่น ความหนาแน่น ตำแหน่งจุด ซิมโบล
+      และจำนวนบรรทัดโดยประมาณ
+      ไม่ส่งข้อความส่วนตัวหรืออีเมลเข้าสู่ระบบเรียนรู้
     </p>
 
     <p>
-
-      ระบบป้องกันสแปมใช้ตั๋วสุ่มชั่วคราว
-      อายุไม่เกิน 6 ชั่วโมงในแคชเซิร์ฟเวอร์
-      ไม่บันทึกตั๋วในชีต
-
-      ระบบสมาชิกเก็บชื่อและอีเมลเมื่อคุณเข้าสู่ระบบ
-      และเก็บฟอร์มกับรูปที่คุณเลือกบันทึกตามปกติ
-
-      ฟอร์มที่คุณเลือกเผยแพร่จะเป็นสาธารณะ
-
+      ระบบเรียนรู้สามารถปิดได้จากอุปกรณ์นี้
+      โดยไม่กระทบการสร้างและคัดลอกฟอร์ม
+      สถิติรวมที่ส่งไปแล้วไม่ได้เก็บแยกตามบัญชี
     </p>
 
     <p>
+      เมื่อเข้าสู่ระบบ Google เว็บไซต์จะเก็บชื่อ อีเมล
+      และฟอร์มที่คุณเลือกบันทึก
+      รูปที่บันทึกเก็บใน Google Drive
+      ผู้ดูแลสามารถเข้าถึงข้อมูลเพื่อจัดการระบบได้
+    </p>
 
-      ปิดการเรียนรู้และสถิติคัดลอกจากอุปกรณ์นี้
-      ได้โดยไม่กระทบการสร้างฟอร์ม
-
-      สถิติรวมที่ส่งแล้วไม่สามารถแยกย้อนกลับ
-      เป็นรายคนได้จากข้อมูลที่จัดเก็บไว้
-
+    <p>
+      ฟอร์มที่คุณเลือกเผยแพร่จะเปิดให้บุคคลอื่นเข้าถึง
+      กรุณาอย่าใส่รหัสผ่าน OTP หรือข้อมูลส่วนตัวในฟอร์มสาธารณะ
     </p>
 
     <div class="toolbar">
-
-      ${btn(
-        learnOptOut
-          ?'เปิดการเรียนรู้'
-          :'ปิดการเรียนรู้',
-
-        'learnOptToggle'
-      )}
-
-      ${btn(
-        'ปิด',
-        'close',
-        'primary'
-      )}
-
+      ${btn(optOut?'เปิดระบบเรียนรู้':'ปิดระบบเรียนรู้','privacyToggle')}
+      ${btn('ปิด','close','','primary')}
     </div>
 
   `);
 }
 
-// ==================================================
-// SELF-LEARNING ADMIN PANEL
-// ==================================================
-
-function learningPanel(){
-
-  if(!learningAdmin){
-
-    return `
-
-      <section class="panel">
-
-        <h3>Self-Learning Engine</h3>
-
-        ${btn(
-          'โหลดข้อมูล',
-          'learnLoad',
-          'primary'
-        )}
-
-      </section>
-
-    `;
-  }
-
-  const d=learningAdmin;
-  const c=d.settings;
-
-  return `
-
-    <section class="panel stack">
-
-      <div class="row between">
-
-        <h3>Self-Learning Engine</h3>
-
-        ${btn(
-          'รีเฟรช',
-          'learnLoad'
-        )}
-
-      </div>
-
-      <div class="grid2">
-
-        <div class="notice">
-
-          รูปแบบสะสม<br>
-
-          <strong>
-            ${d.patterns.length}
-          </strong>
-
-        </div>
-
-        <div class="notice">
-
-          รอตรวจสอบ<br>
-
-          <strong>
-            ${d.queue.filter(
-              x=>x.status==='pending'
-            ).length}
-          </strong>
-
-        </div>
-
-      </div>
-
-      <form
-        id="learnConfigForm"
-        class="stack"
-      >
-
-        <label>
-
-          <input
-            name="enabled"
-            type="checkbox"
-            ${c.enabled?'checked':''}
-          >
-
-          เปิดการเรียนรู้อัตโนมัติ
-
-        </label>
-
-        <label>
-
-          <input
-            name="autoPublish"
-            type="checkbox"
-            ${c.autoPublish?'checked':''}
-          >
-
-          เผยแพร่ฟอร์มอัตโนมัติ
-
-        </label>
-
-        <label>
-          เหตุการณ์ขั้นต่ำ
-          (รูปแบบที่พบอย่างน้อย 2 วัน)
-        </label>
-
-        <input
-          type="number"
-          name="minEvents"
-          min="12"
-          max="1000"
-          value="${c.minEvents}"
-        >
-
-        <label>
-          คะแนนคุณภาพขั้นต่ำ
-        </label>
-
-        <input
-          type="number"
-          name="minQuality"
-          min="80"
-          max="100"
-          value="${c.minQuality}"
-        >
-
-        <label>
-          ฟอร์มใหม่สูงสุดต่อวัน
-        </label>
-
-        <input
-          type="number"
-          name="perDay"
-          min="1"
-          max="4"
-          value="${c.perDay}"
-        >
-
-        <button class="primary">
-          บันทึกการตั้งค่า
-        </button>
-
-      </form>
-
-      <p class="muted">
-
-        ล่าสุด:
-        ${esc(c.lastRun||'ยังไม่ประมวลผล')}
-
-        <br>
-
-        ${esc(c.lastResult||'')}
-
-      </p>
-
-      <div class="toolbar">
-
-        ${btn(
-          'ประมวลผลตอนนี้',
-          'learnRun',
-          'primary'
-        )}
-
-        ${btn(
-          'ล้างสถิติรูปแบบทั้งหมด',
-          'learnEraseAll',
-          'danger'
-        )}
-
-      </div>
-
-      <h3>Anti-Spam — ระบบแยกอิสระ</h3>
-
-      ${d.spam.map(s=>`
-
-        <div class="admin-line">
-
-          ${esc(s.kind)}
-
-          · ผ่าน ${s.accepted}
-
-          · ปฏิเสธที่บันทึก ${s.rejected}
-
-        </div>
-
-      `).join('')||
-        '<p class="muted">ยังไม่มีสถิติวันนี้</p>'
-      }
-
-      <h3>ความนิยมแยกหมวดหมู่</h3>
-
-      ${Object.entries(d.popularity)
-        .map(([k,v])=>`
-
-          <div class="admin-line">
-
-            ${esc(k)}
-
-            · ${v.copies} คัดลอก
-
-            · ${v.favorites} รายการโปรด
-
-          </div>
-
-        `).join('')}
-
-      <details>
-
-        <summary>
-          คลังรูปแบบ (${d.patterns.length})
-        </summary>
-
-        ${d.patterns.map(p=>`
-
-          <div class="admin-line">
-
-            <strong>
-
-              ${esc(p.profile.style)}
-
-              · ${esc(p.profile.position)}
-
-              · ${p.profile.density}%
-
-              · ${esc(p.profile.symbol)}
-
-            </strong>
-
-            <p class="muted">
-
-              ใช้ ${p.use}
-
-              · คัดลอก ${p.copy}
-
-              · ส่งออก ${p.export}
-
-              · โปรด ${p.favorite}
-
-              · ${p.days} วัน
-
-            </p>
-
-            <pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(JSON.stringify(p.profile))}</pre>
-
-            ${btn(
-              'ลบรูปแบบ',
-              'learnErasePattern',
-              'danger',
-              attr('id',p.id)
-            )}
-
-          </div>
-
-        `).join('')}
-
-      </details>
-
-      <h3>ฟอร์มที่ระบบสร้าง</h3>
-
-      ${d.queue
-        .filter(q=>q.status!=='removed')
-        .map(q=>`
-
-          <div class="admin-line">
-
-            <strong>
-              ${esc(q.form?.title||'')}
-            </strong>
-
-            <p class="muted">
-
-              ${esc(
-                q.status==='pending'
-                  ?'รออนุมัติ'
-                  :'เผยแพร่แล้ว'
-              )}
-
-              · คะแนน ${q.score}
-
-            </p>
-
-            <pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(q.form?.text||'')}</pre>
-
-            <div class="toolbar">
-
-              ${q.status==='pending'
-                ?btn(
-                  'อนุมัติ',
-                  'learnApprove',
-                  'primary',
-                  attr('id',q.id)
-                )
-                :''
-              }
-
-              ${btn(
-                'ลบ',
-                'learnRemove',
-                'danger',
-                attr('id',q.id)
-              )}
-
-            </div>
-
-          </div>
-
-        `).join('')||
-          '<p class="muted">ยังไม่มีฟอร์มที่สร้างอัตโนมัติ</p>'
-      }
-
-    </section>
-
-  `;
-}
-
-async function loadLearningAdmin(){
-
-  learningAdmin=await api('learnAdmin');
-
-  if(page==='admin'){
-    renderAdmin();
-  }
-}
-
-async function learningAction(a,id){
-
-  if(a==='learnOptToggle'){
-
-    learnOptOut=!learnOptOut;
-
-    write(
-      'learnOptOut',
-      learnOptOut
-    );
-
-    if(learnOptOut){
-
-      write('learnLocal',[]);
-
-      learnTicket='';
-      learnTicketExpiry=0;
-
-    }else{
-      getLearnTicket();
-    }
-
-    learningPrivacy();
-
-    toast(
-      learnOptOut
-        ?'ปิดการเรียนรู้แล้ว'
-        :'เปิดการเรียนรู้แล้ว'
-    );
-
-    return;
-  }
-
-  if(a==='learnPreference'){
-
-    learnPreference();
-
-    return;
-  }
-
-  if(a==='learnLoad'){
-
-    await loadLearningAdmin();
-
-    return;
-  }
-
-  if(
-    [
-      'learnEraseAll',
-      'learnErasePattern',
-      'learnRemove'
-    ].includes(a)&&
-    !confirm('ยืนยันการลบข้อมูล?')
-  ){
-    return;
-  }
-
-  const result=await api(a,{id});
-
-  await refreshAdmin();
-
-  toast(
-    result?.message||'บันทึกแล้ว'
-  );
-}
-
-// ==================================================
-// EVENT ACTIONS
-// ==================================================
-
-async function actions(a,el){
-
-  const id=el.dataset.id;
-
-  if(a.startsWith('learn')){
-    return learningAction(a,id);
-  }
+// =====================================================
+// ACTIONS
+// =====================================================
+
+async function action(a,id){
 
   switch(a){
 
     case 'nav':
-
       go(id);
-
       break;
 
     case 'filter':
-
       filter=id;
+      visibleCount=24;
 
-      document
-        .querySelectorAll('[data-action="filter"]')
-        .forEach(b=>{
-
-          b.classList.toggle(
-            'active',
-            b.dataset.id===id
-          );
-        });
+      document.querySelectorAll('[data-action="filter"]')
+        .forEach(b=>b.classList.toggle('active',b.dataset.id===id));
 
       renderResults();
+      break;
 
+    case 'more':
+      visibleCount+=24;
+      renderResults();
+      break;
+
+    case 'adminMore':
+      adminCount+=40;
+      renderAdmin();
       break;
 
     case 'copyForm':
-
       await copyForm(id);
-
-      break;
-
-    case 'favorite':
-
-      await toggleFavorite(id);
-
       break;
 
     case 'useForm':
-
       await useForm(id);
+      break;
 
+    case 'favorite':
+      await favorite(id);
       break;
 
     case 'new':
-
-      if(!confirm(
-        'เริ่มฟอร์มใหม่? ฟอร์มร่างปัจจุบันจะถูกแทนที่'
-      )){
-        return;
-      }
+      if(!confirm('เริ่มสร้างฟอร์มใหม่?'))return;
 
       checkpoint();
 
       design=fresh();
+      design.blocks=[''];
       selected=0;
-      selection=null;
+      cursor=null;
 
       go('edit');
-
       saveLocal();
+      break;
 
+    case 'preset':{
+      const p=PRESETS.find(x=>x.id===id);
+
+      if(p){
+        change(d=>Object.assign(d,p.values),true);
+
+        document.querySelector(
+          `[data-action="preset"][data-id="${id}"]`
+        )?.classList.add('active');
+      }
+
+      break;
+    }
+
+    case 'random':
+      change(d=>{
+        d.seed=crypto.getRandomValues(new Uint32Array(1))[0]>>>1;
+        if(!d.density)d.density=18;
+      },true);
+      break;
+
+    case 'clearMarks':
+      change(d=>{d.density=0},true);
+      break;
+
+    case 'resetStyle':
+      change(d=>Object.assign(d,{
+        density:0,
+        font:'normal',
+        wrap:'none',
+        align:'left',
+        columns:false,
+        letter:0,
+        line:0
+      }),true);
+      break;
+
+    case 'learnPreference':
+      usePreference();
       break;
 
     case 'undo':
     case 'redo':
-
       historyStep(a);
-
       break;
 
     case 'addBlock':
-
       if(design.blocks.length>=30){
         throw Error('เพิ่มได้สูงสุด 30 บล็อก');
       }
 
       change(d=>{
-
         d.blocks.push('');
-
         selected=d.blocks.length-1;
-
-        selection=null;
-
+        cursor=null;
       },true);
-
-      document
-        .querySelector(
-          `textarea[data-text="${selected}"]`
-        )
-        ?.focus();
-
       break;
 
     case 'removeBlock':
-
       change(d=>{
+        d.blocks.splice(Number(id),1);
 
-        d.blocks.splice(+id,1);
+        if(!d.blocks.length)d.blocks=[''];
 
-        if(!d.blocks.length){
-          d.blocks.push('');
-        }
-
-        selected=Math.min(
-          selected,
-          d.blocks.length-1
-        );
-
-        selection=null;
-
+        selected=Math.min(selected,d.blocks.length-1);
+        cursor=null;
       },true);
-
       break;
 
-    case 'move':
-
-      moveBlock(
-        +id,
-        +id+Number(el.dataset.dir)
-      );
-
+    case 'moveUp':
+      moveBlock(+id,+id-1);
       break;
 
-    case 'randomize':
-
-      change(d=>{
-
-        d.seed=crypto.getRandomValues(
-          new Uint32Array(1)
-        )[0]>>>1;
-
-        if(d.density===0){
-          d.density=35;
-        }
-
-      },true);
-
+    case 'moveDown':
+      moveBlock(+id,+id+1);
       break;
 
-    case 'clearMarks':
-
-      change(d=>{
-        d.density=0;
-      },true);
-
+    case 'symbol':
+      insertSymbol(id);
       break;
 
-    case 'resetDecoration':
-
-      change(d=>{
-
-        d.density=0;
-        d.font='normal';
-        d.wrap='none';
-        d.letter=0;
-        d.line=0;
-        d.align='left';
-        d.columns=false;
-
-      },true);
-
-      break;
-
-    case 'addDivider':
-
-      insert(
-        '\n'+
-        design.divider.repeat(
-          design.dividerWidth
-        )+
-        '\n'
-      );
-
-      break;
-
-    case 'insertSymbol':
-
-      insert(id);
-
+    case 'divider':
+      insertSymbol('\n'+design.divider.repeat(design.dividerWidth)+'\n');
       break;
 
     case 'chooseImage':
-
       $('editorFile').click();
-
       break;
 
     case 'removeImage':
-
       change(d=>{
-
-        d.imageData='';
         d.imageId='';
-
+        d.imageData='';
       },true);
-
       break;
 
     case 'copyOutput':
+      await clipboard(makeOutput().text);
 
-      await clipboard(
-        makeOutput(design)
-      );
-
-      record();
-
+      remember();
       learnEvent('copy');
 
-      toast('คัดลอกข้อความแล้ว');
-
+      toast('คัดลอกข้อความสำเร็จ');
       break;
 
     case 'exportTxt':
-
       download(
-
-        new Blob(
-          [makeOutput(design)],
-          {
-            type:'text/plain;charset=utf-8'
-          }
-        ),
-
-        fileName('txt')
-
+        new Blob([makeOutput().text],{
+          type:'text/plain;charset=utf-8'
+        }),
+        filename('txt')
       );
 
-      record();
-
+      remember();
       learnEvent('export');
-
       break;
 
     case 'exportPng':
+      await exportPng();
 
-      await png();
-
-      record();
-
+      remember();
       learnEvent('export');
-
       break;
 
     case 'savePrivate':
-
       await saveForm('private');
-
       break;
 
     case 'publish':
-
       await saveForm('public');
-
       break;
 
     case 'saveTemplate':
-
       await saveForm('template');
-
       break;
 
     case 'login':
-
       await startLogin();
-
       break;
 
     case 'logout':
-
       try{
-
         await api('logout');
-
       }finally{
-
         token='';
         user=null;
         mine=[];
         adminData=null;
-        learningAdmin=null;
-
-        assets.clear();
-
         favorites=[];
+        assets.clear();
 
         write('token','');
         write('favorites',[]);
+        write('history',[]);
 
         design=fresh();
         undo=[];
         redo=[];
 
-        write('history',[]);
         write('draft',design);
 
         go('user');
-
         await bootstrap();
       }
-
-      break;
-
-    case 'close':
-
-      close();
-
-      break;
-
-    case 'clearHistory':
-
-      if(confirm(
-        'ล้างประวัติบนอุปกรณ์นี้?'
-      )){
-        write('history',[]);
-        render();
-      }
-
       break;
 
     case 'history':{
-
-      const h=read('history',[])[+id];
+      const h=read('history',[])[Number(id)];
 
       if(h){
-
         checkpoint();
 
         design=normalize(h.design);
 
-        if(
-          !mine.some(f=>f.id===design.id)
-        ){
+        if(!mine.some(f=>f.id===design.id)){
           design.id='';
+          design.visibility='private';
         }
 
         selected=0;
-        selection=null;
+        cursor=null;
 
         go('edit');
-
         saveLocal();
       }
 
       break;
     }
 
-    case 'deleteForm':
+    case 'clearHistory':
+      if(confirm('ล้างประวัติบนอุปกรณ์นี้?')){
+        write('history',[]);
+        render();
+      }
+      break;
 
-      if(confirm('ลบฟอร์มนี้ถาวร?')){
+    case 'close':
+      closeModal();
+      break;
 
-        await api('deleteForm',{id});
+    case 'privacyToggle':
+      optOut=!optOut;
 
-        if(design.id===id){
+      write('learnOptOut',optOut);
 
-          design.id='';
-
-          saveLocal();
-        }
-
-        if(user){
-          await loadMine();
-        }
-
-        if(page==='admin'){
-          await refreshAdmin();
-        }else{
-          await bootstrap();
-        }
-
-        toast('ลบแล้ว');
+      if(optOut){
+        ticket='';
+        ticketExpiry=0;
+        write('learnLocal',[]);
       }
 
+      privacyDialog();
       break;
 
     case 'refreshAdmin':
-
       await refreshAdmin();
-
       break;
 
-    case 'blockUser':
+    case 'learnRun':{
+      const r=await api('learnRun');
 
-      if(confirm('ยืนยันเปลี่ยนสถานะสมาชิก?')){
+      await bootstrap(true);
+      await refreshAdmin();
 
+      toast(r.message);
+      break;
+    }
+
+    case 'learnApprove':
+    case 'feature':
+      await api(a,{id});
+      await bootstrap(true);
+      await refreshAdmin();
+      toast('บันทึกแล้ว');
+      break;
+
+    case 'learnEraseAll':
+    case 'learnErasePattern':
+    case 'learnRemove':
+    case 'categoryDelete':
+    case 'symbolsDelete':
+      if(confirm('ยืนยันลบข้อมูล?')){
+        await api(a,{id});
+
+        await bootstrap(true);
+        await refreshAdmin();
+
+        toast('ลบข้อมูลแล้ว');
+      }
+      break;
+
+    case 'deleteForm':
+      if(confirm('ยืนยันลบฟอร์มนี้?')){
+        await api('deleteForm',{id});
+
+        if(design.id===id){
+          design.id='';
+          saveLocal();
+        }
+
+        await bootstrap(true);
+
+        if(page==='admin')await refreshAdmin();
+
+        toast('ลบฟอร์มแล้ว');
+      }
+      break;
+
+    case 'blockUser':{
+      const u=adminData.users.find(x=>x.id===id);
+
+      if(u&&confirm('ยืนยันเปลี่ยนสถานะสมาชิก?')){
         await api('blockUser',{
-
           id,
-
-          blocked:
-            el.dataset.blocked==='true'
+          blocked:!u.blocked
         });
 
         await refreshAdmin();
       }
 
       break;
-
-    case 'categoryDelete':
-    case 'symbolsDelete':
-
-      if(confirm('ยืนยันการลบ?')){
-
-        await api(a,{id});
-
-        await refreshAdmin();
-      }
-
-      break;
-
-    case 'symbolEdit':{
-
-      const s=adminData.symbols
-        .find(x=>x.id===id);
-
-      const f=$('symbolsForm');
-
-      if(!s||!f)return;
-
-      f.elements.name.value=s.name;
-      f.elements.symbols.value=s.symbols;
-
-      f.scrollIntoView({
-        behavior:'smooth'
-      });
-
-      break;
     }
 
-    case 'feature':{
+    case 'symbolEdit':{
+      const s=adminData.symbols.find(x=>x.id===id);
 
-      const f=adminData.forms
-        .find(x=>x.id===id);
+      if(s){
+        $('symbolsForm').elements.name.value=s.name;
+        $('symbolsForm').elements.symbols.value=s.symbols;
 
-      if(!f)return;
-
-      await api('save',{
-
-        ...f,
-
-        featured:!f.featured
-
-      });
-
-      await refreshAdmin();
+        $('symbolsForm').scrollIntoView({
+          behavior:'smooth'
+        });
+      }
 
       break;
     }
 
     case 'settingImage':
-
       document.querySelector(
         `[data-setting-upload="${id}"]`
-      ).click();
-
+      )?.click();
       break;
-
-    case 'settingURL':{
-
-      const v=prompt(
-        'URL รูป HTTPS (หรือเลือกอัปโหลดรูปแทน)',
-        $('setting-'+id).value
-      );
-
-      if(v!==null){
-
-        if(v&&!/^https:\/\//.test(v)){
-          throw Error('ใช้ URL HTTPS เท่านั้น');
-        }
-
-        $('setting-'+id).value=v;
-      }
-
-      break;
-    }
 
     case 'settingClear':
-
       $('setting-'+id).value='';
-
       break;
   }
 }
 
-// ==================================================
-// GLOBAL EVENTS
-// ==================================================
+// =====================================================
+// EVENT LISTENERS
+// =====================================================
 
 document.addEventListener('click',e=>{
-
-  const b=e.target.closest(
-    'button[data-action]'
-  );
+  const b=e.target.closest('button[data-action]');
 
   if(b){
-
     safe(
-      ()=>actions(b.dataset.action,b),
+      ()=>action(b.dataset.action,b.dataset.id),
       b
     );
   }
-
 });
 
-$('account').onclick=()=>{
-
-  if(user){
-
-    go('user');
-
-  }else{
-
-    dialog(`
-
-      <h2>ยินดีต้อนรับ</h2>
-
-      <p>
-
-        เข้าสู่ระบบ Google
-        เพื่อบันทึกและแชร์ฟอร์มของคุณ
-        หรือใช้งานฟรีโดยไม่สมัครสมาชิก
-
-      </p>
-
-      <div class="toolbar">
-
-        ${btn(
-          'เข้าสู่ระบบ Google',
-          'login',
-          'primary'
-        )}
-
-        ${btn(
-          'ไว้ทีหลัง',
-          'close'
-        )}
-
-      </div>
-
-    `);
-  }
-};
-
-$('privacy').onclick=()=>{
-  learningPrivacy();
-};
-
-$('install').onclick=async()=>{
-
-  if(installPrompt){
-
-    await installPrompt.prompt();
-
-    installPrompt=null;
-
-  }else{
-
-    dialog(`
-
-      <h2>ติดตั้ง Snisindy Form</h2>
-
-      <p>
-
-        <strong>iOS:</strong>
-
-        เปิดใน Safari กดแชร์
-        แล้วเลือกเพิ่มไปยังหน้าจอโฮม
-        และเลือกเปิดเป็นเว็บแอปหากมีตัวเลือก
-
-      </p>
-
-      <p>
-
-        <strong>Android:</strong>
-
-        เปิด Chrome กดเมนู
-        แล้วเลือกติดตั้งแอป
-        หรือเพิ่มลงหน้าจอหลัก
-
-      </p>
-
-      <p>
-
-        เปิดผ่านไอคอนบนหน้าจอโฮม
-        เพื่อใช้งานแบบ Standalone
-
-      </p>
-
-      ${btn('ปิด','close','primary')}
-
-    `);
-  }
-};
-
-window.addEventListener(
-  'beforeinstallprompt',
-  e=>{
-
-    e.preventDefault();
-
-    installPrompt=e;
-
-  }
-);
-
-$('modal').addEventListener(
-  'click',
-  e=>{
-
-    if(e.target===$('modal')){
-      close();
-    }
-  }
-);
-
-// ==================================================
-// LIVE INPUT & AUTO SAVE
-// ==================================================
-
-let inputCheckpoint=null;
-
-document.addEventListener(
-  'focusin',
-  e=>{
-
-    if(
-      e.target.matches(
-        '[data-text],[data-key]'
-      )
-    ){
-
-      inputCheckpoint=null;
-
-      if(
-        e.target.dataset.text!==undefined
-      ){
-
-        selected=+e.target.dataset.text;
-
-        selection={
-
-          i:selected,
-
-          a:e.target.selectionStart,
-
-          b:e.target.selectionEnd
-
-        };
-      }
-    }
-  }
-);
-
-function rememberSelection(e){
-
+document.addEventListener('focusin',e=>{
   const t=e.target;
 
-  if(
-    t?.matches('textarea[data-text]')
-  ){
+  if(t.matches('[data-text],[data-key]')){
+    inputCheckpoint=null;
+  }
 
-    selected=+t.dataset.text;
+  if(t.matches('textarea[data-text]')){
+    selected=Number(t.dataset.text);
 
-    selection={
-
+    cursor={
       i:selected,
-
       a:t.selectionStart,
-
       b:t.selectionEnd
+    };
+  }
+});
 
+function rememberCursor(e){
+  const t=e.target;
+
+  if(t.matches?.('textarea[data-text]')){
+    selected=Number(t.dataset.text);
+
+    cursor={
+      i:selected,
+      a:t.selectionStart,
+      b:t.selectionEnd
     };
   }
 }
 
-for(const evt of [
-  'select',
-  'keyup',
-  'pointerup',
-  'focusout'
-]){
-  document.addEventListener(
-    evt,
-    rememberSelection
-  );
-}
+['select','keyup','pointerup','focusout'].forEach(event=>{
+  document.addEventListener(event,rememberCursor);
+});
 
-document.addEventListener(
-  'input',
-  e=>{
+document.addEventListener('input',e=>{
+  const t=e.target;
 
-    const t=e.target;
-
-    if(t.id==='search'){
-
-      search=t.value;
-
-      renderResults();
-
-      return;
-    }
-
-    if(t.dataset.text!==undefined){
-
-      const i=+t.dataset.text;
-
-      if(inputCheckpoint!==t){
-
-        checkpoint();
-
-        inputCheckpoint=t;
-      }
-
-      design.blocks[i]=t.value;
-
-      rememberSelection(e);
-
-      updatePreview();
-
-      saveLocal();
-
-      return;
-    }
-
-    const k=t.dataset.key;
-
-    if(
-      k&&
-      t.tagName!=='SELECT'&&
-      t.type!=='checkbox'
-    ){
-
-      if(inputCheckpoint!==t){
-
-        checkpoint();
-
-        inputCheckpoint=t;
-      }
-
-      design[k]=
-        t.type==='range'||
-        t.type==='number'
-
-          ?Math.round(
-            clamp(
-
-              t.value,
-
-              k==='dividerWidth'?3:0,
-
-              k==='density'?100:
-              k==='letter'?4:
-              k==='line'?3:60
-
-            )
-          )
-
-          :t.value;
-
-      updatePreview();
-
-      saveLocal();
-    }
+  if(t.id==='search'){
+    query=t.value;
+    visibleCount=24;
+    renderResults();
+    return;
   }
-);
 
-document.addEventListener(
-  'change',
-  e=>{
+  if(t.id==='templateSearch'){
+    const q=t.value.toLowerCase();
 
-    const t=e.target;
+    Array.from($('templateSelect').options).forEach(o=>{
+      if(!o.value)return;
 
-    if(t.id==='sort'){
+      o.hidden=!o.textContent.toLowerCase().includes(q);
+      o.disabled=o.hidden;
+    });
 
-      sort=t.value;
+    $('templateSelect').value='';
+    return;
+  }
 
-      renderResults();
-
-      return;
+  if(t.dataset.text!==undefined){
+    if(inputCheckpoint!==t){
+      checkpoint();
+      inputCheckpoint=t;
     }
 
-    if(
-      t.dataset.key&&
-      (
-        t.tagName==='SELECT'||
-        t.type==='checkbox'
-      )
-    ){
+    design.blocks[Number(t.dataset.text)]=t.value;
+
+    rememberCursor(e);
+    updatePreview();
+    saveLocal();
+
+    return;
+  }
+
+  const k=t.dataset.key;
+
+  if(k&&t.tagName!=='SELECT'&&t.type!=='checkbox'){
+    if(inputCheckpoint!==t){
+      checkpoint();
+      inputCheckpoint=t;
+    }
+
+    design[k]=['range','number'].includes(t.type)
+      ?Math.round(clamp(
+        t.value,
+        k==='dividerWidth'?5:0,
+        k==='density'?100:
+        k==='letter'?4:
+        k==='line'?2:40
+      ))
+      :t.value;
+
+    updatePreview();
+    saveLocal();
+  }
+});
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+
+  if(t.id==='sort'){
+    sort=t.value;
+    renderResults();
+    return;
+  }
+
+  if(t.id==='templateSelect'&&t.value){
+    safe(()=>useForm(t.value));
+    return;
+  }
+
+  if(
+    t.dataset.key&&
+    (t.tagName==='SELECT'||t.type==='checkbox')
+  ){
+    change(d=>{
+      d[t.dataset.key]=t.type==='checkbox'
+        ?t.checked
+        :t.value;
+    });
+  }
+
+  if(t.id==='editorFile'){
+    safe(async()=>{
+      const data=await fileData(t.files[0]);
+
+      if(!data)return;
 
       change(d=>{
+        d.imageData=data;
+        d.imageId='';
+      },true);
 
-        d[t.dataset.key]=
-          t.type==='checkbox'
-            ?t.checked
-            :t.value;
-
-      });
-    }
-
-    if(t.id==='editorFile'){
-
-      safe(async()=>{
-
-        const file=t.files[0];
-
-        if(!file)return;
-
-        const data=await fileData(file);
-
-        change(d=>{
-
-          d.imageData=data;
-          d.imageId='';
-
-        },true);
-
-        toast('เพิ่มรูปแล้ว');
-
-      });
-    }
-
-    if(t.dataset.settingUpload){
-
-      safe(async()=>{
-
-        const f=t.files[0];
-
-        if(!f)return;
-
-        const data=await fileData(f);
-
-        const id=await uploadData(data);
-
-        const input=$(
-          'setting-'+t.dataset.settingUpload
-        );
-
-        if(input){
-          input.value='asset:'+id;
-        }
-
-        t.value='';
-
-        toast(
-          'อัปโหลดแล้ว กดบันทึกการตั้งค่าเพื่อเผยแพร่'
-        );
-
-      });
-    }
+      toast('เพิ่มรูปแล้ว');
+    });
   }
-);
 
-// ==================================================
-// ADMIN FORM SUBMIT
-// ==================================================
+  if(t.dataset.settingUpload){
+    safe(async()=>{
+      const data=await fileData(t.files[0]);
 
-document.addEventListener(
-  'submit',
-  e=>{
+      if(!data)return;
 
-    const f=e.target;
+      const id=await uploadData(data);
 
-    if(f.id==='learnConfigForm'){
+      $('setting-'+t.dataset.settingUpload).value='asset:'+id;
 
-      e.preventDefault();
+      toast('อัปโหลดรูปแล้ว กรุณากดบันทึกเว็บไซต์');
+    });
+  }
+});
 
-      const d=new FormData(f);
+document.addEventListener('submit',e=>{
+  const f=e.target;
 
-      safe(async()=>{
+  if(![
+    'learnConfig',
+    'categoryForm',
+    'symbolsForm',
+    'settingsForm'
+  ].includes(f.id))return;
 
-        await api('learnConfigure',{
+  e.preventDefault();
 
-          enabled:d.has('enabled'),
+  safe(async()=>{
+    const data=Object.fromEntries(new FormData(f));
 
-          autoPublish:d.has('autoPublish'),
+    if(f.id==='learnConfig'){
+      await api('learnConfigure',{
+        enabled:!!data.enabled,
+        autoPublish:!!data.autoPublish,
+        perDay:Number(data.perDay),
+        minQuality:Number(data.minQuality),
+        minEvents:Number(data.minEvents)
+      });
 
-          minEvents:Number(d.get('minEvents')),
+    }else if(f.id==='categoryForm'){
 
-          minQuality:Number(d.get('minQuality')),
+      await api('categorySave',data);
 
-          perDay:Number(d.get('perDay'))
+    }else if(f.id==='symbolsForm'){
 
-        });
+      await api('symbolsSave',data);
 
-        await refreshAdmin();
+    }else if(f.id==='settingsForm'){
 
-        toast('บันทึกการเรียนรู้แล้ว');
+      await api('settingsSave',{settings:data});
 
-      },f.querySelector('button'));
-
-      return;
     }
 
-    if(
-      ![
-        'settingsForm',
-        'categoryForm',
-        'symbolsForm'
-      ].includes(f.id)
-    ){
-      return;
-    }
+    await bootstrap(true);
+    await refreshAdmin();
 
+    toast('บันทึกสำเร็จ');
+
+  },f.querySelector('button[type="submit"]')||f.querySelector('button'));
+});
+
+$('account').onclick=()=>{
+  if(user){
+    go('user');
+  }else{
+    dialog(`
+      <h2>ยินดีต้อนรับ</h2>
+
+      <p>
+        เข้าสู่ระบบเพื่อบันทึกฟอร์มส่วนตัว
+        และแบ่งปันให้คนอื่นใช้งาน
+      </p>
+
+      ${btn('เข้าสู่ระบบ Google','login','','primary')}
+      ${btn('ไว้ทีหลัง','close')}
+    `);
+  }
+};
+
+$('privacy').onclick=privacyDialog;
+
+$('modal').addEventListener('click',e=>{
+  if(e.target===$('modal')){
+    closeModal();
+  }
+});
+
+$('install').onclick=async()=>{
+  if(installPrompt){
+    await installPrompt.prompt();
+    installPrompt=null;
+  }else{
+    dialog(`
+      <h2>ติดตั้ง Snisindy Form</h2>
+
+      <p>
+        <strong>iPhone:</strong>
+        เปิดผ่าน Safari กดแชร์
+        แล้วเลือกเพิ่มไปยังหน้าจอโฮม
+      </p>
+
+      <p>
+        <strong>Android:</strong>
+        เปิด Chrome กดเมนู
+        แล้วเลือกติดตั้งแอปหรือเพิ่มลงหน้าจอหลัก
+      </p>
+
+      ${btn('ปิด','close','','primary')}
+    `);
+  }
+};
+
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  installPrompt=e;
+});
+
+window.addEventListener('pagehide',()=>{
+  write('draft',design);
+});
+
+document.addEventListener('keydown',e=>{
+  if(
+    page==='edit'&&
+    (e.ctrlKey||e.metaKey)&&
+    !e.target.matches('input,textarea')&&
+    e.key.toLowerCase()==='z'
+  ){
     e.preventDefault();
 
-    const data=Object.fromEntries(
-      new FormData(f)
-    );
-
-    const action=
-      f.id==='settingsForm'
-        ?'settingsSave'
-        :f.id==='categoryForm'
-          ?'categorySave'
-          :'symbolsSave';
-
-    safe(async()=>{
-
-      await api(
-
-        action,
-
-        f.id==='settingsForm'
-          ?{settings:data}
-          :data
-
-      );
-
-      await refreshAdmin();
-
-      toast('บันทึกแล้ว');
-
-    },
-
-      f.querySelector('button[type=submit]')||
-      f.querySelector('button')
-
-    );
+    historyStep(e.shiftKey?'redo':'undo');
   }
-);
+});
 
-window.addEventListener(
-  'pagehide',
-  ()=>{
-
-    write('draft',design);
-
-  }
-);
-
-document.addEventListener(
-  'keydown',
-  e=>{
-
-    if(
-      page==='edit'&&
-      (e.ctrlKey||e.metaKey)&&
-      !e.target.matches('input,textarea')&&
-      e.key.toLowerCase()==='z'
-    ){
-
-      e.preventDefault();
-
-      historyStep(
-        e.shiftKey?'redo':'undo'
-      );
-    }
-  }
-);
-
-// ==================================================
+// =====================================================
 // INITIALIZATION
-// ==================================================
+// =====================================================
 
 async function init(){
 
@@ -5805,33 +3945,48 @@ async function init(){
 
   await bootstrap();
 
+  if(page==='edit')renderEditor();
+
   if(location.hash==='#privacy'){
-
-    $('privacy').click();
-
+    privacyDialog();
   }
 
   if(document.fonts){
-
     document.fonts.ready.then(()=>{
-
-      if(page==='edit'){
-        updatePreview();
-      }
-
+      if(page==='edit')updatePreview();
     });
   }
+
+  // โหลดฟอร์มล่าสุดเมื่อกลับมาเปิดหน้าเว็บ
+  document.addEventListener('visibilitychange',()=>{
+    if(
+      document.visibilityState==='visible'&&
+      page!=='edit'&&
+      page!=='admin'
+    ){
+      bootstrap(true);
+    }
+  });
+
+  // รีเฟรชคลังฟอร์มทุก 10 นาที
+  // การสร้างฟอร์มจริงทำงานบน GAS
+  setInterval(()=>{
+    if(
+      document.visibilityState==='visible'&&
+      ['home','library','community'].includes(page)
+    ){
+      bootstrap(true);
+    }
+  },600000);
 
   if(
     'serviceWorker' in navigator&&
     location.protocol==='https:'
   ){
-
     navigator.serviceWorker
       .register('./sw.js')
       .catch(()=>{});
   }
-
 }
 
 init();
