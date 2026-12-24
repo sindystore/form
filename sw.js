@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE='snisindy-form-v4-1-inline';
+const CACHE='snisindy-form-v5';
 
 const FILES=[
   './',
@@ -31,6 +31,7 @@ self.addEventListener('activate',e=>{
 });
 
 self.addEventListener('fetch',e=>{
+
   const r=e.request;
   const u=new URL(r.url);
 
@@ -46,30 +47,29 @@ self.addEventListener('fetch',e=>{
 
     e.respondWith(
 
-      fetch(r).then(async response=>{
+      fetch(r).then(async res=>{
 
-        if(response.ok&&!u.search){
+        if(res.ok&&!u.search){
 
-          const cache=await caches.open(CACHE);
+          const c=await caches.open(CACHE);
 
-          await cache.put(
+          await c.put(
             new URL(
               './index.html',
               self.registration.scope
             ).href,
-            response.clone()
+            res.clone()
           );
+
         }
 
-        return response;
+        return res;
 
       }).catch(()=>caches.match(
-
         new URL(
           './index.html',
           self.registration.scope
         ).href
-
       ))
 
     );
@@ -87,5 +87,7 @@ self.addEventListener('fetch',e=>{
       caches.match(r)
         .then(cached=>cached||fetch(r))
     );
+
   }
+
 });
